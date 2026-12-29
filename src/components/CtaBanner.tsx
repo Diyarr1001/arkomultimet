@@ -25,7 +25,7 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
 }) => {
   return (
     <section className="relative w-full bg-transparent border-t border-white/10 overflow-hidden">
-      <SectionBackdrop variant="molten" />
+      <SectionBackdrop variant="factory" />
       <div className="absolute inset-0 industrial-grid-bg opacity-35 pointer-events-none" />
 
       <div className="relative z-10 edge-container py-16 lg:py-24">

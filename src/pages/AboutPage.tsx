@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Shield, Target, Users } from 'lucide-react';
+import { Compass, Shield, Target, Users, CheckCircle2 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
@@ -10,7 +10,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 export const AboutPage: React.FC = () => {
   useDocumentTitle(
     'About Us | ARKO Multimet Private Limited',
-    'Corporate profile, vision, mission, leadership, and official registration details of ARKO Multimet Private Limited, Kagal, Kolhapur.'
+    'Corporate profile, vision, mission, leadership, and non-ferrous metal casting focus of ARKO Multimet Private Limited, Kagal, Kolhapur.'
   );
 
   return (
@@ -24,134 +24,138 @@ export const AboutPage: React.FC = () => {
         imageAlt="Industrial non-ferrous metal melting furnace"
       />
 
-      {/* Company Introduction & Brand Identity */}
+      {/* 1. Brand & Corporate Overview Banner */}
       <section className="w-full bg-transparent border-b border-white/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-7 edge-container py-16 lg:py-24 space-y-6">
+        <div className="edge-container py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-4 flex flex-col items-start lg:items-center justify-center bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-10">
+            <ArkoLogo variant="main" className="w-48 sm:w-56 h-auto" tone="silver" />
+            <div className="mt-5 h-px w-20 bg-[#FF7626]/70" />
+            <p className="mt-3 text-xs font-mono-tech uppercase tracking-[0.18em] text-[#C2C5C9]">
+              Five Star MIDC, Kagal
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 space-y-5">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF7626]">
                 Who We Are
               </span>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-                DEDICATED TO <span className="text-[#F36B21]">NON-FERROUS</span> CASTING EXCELLENCE
+                DEDICATED TO <span className="text-[#FF7626]">NON-FERROUS</span> METALLURGY
               </h2>
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <div className="space-y-4 text-[#B7B7B7] text-base leading-relaxed">
-                <p>
-                  Incorporated under the Companies Act, {COMPANY_INFO.name} is registered in the
-                  casting of non-ferrous metals ({COMPANY_INFO.nicCode}). Headquartered at Five Star
-                  MIDC, Kagal, Kolhapur—one of western India’s established engineering and foundry
-                  hubs—the company is structured to build dependable, precision-oriented
-                  manufacturing capabilities.
-                </p>
-                <p>
-                  Our focus rests on engineering clarity, metallurgical responsibility, and
-                  long-term partnerships with industrial buyers, OEMs, and machinery manufacturers
-                  seeking consistent non-ferrous cast components.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-5 bg-[#171419] border-t lg:border-t-0 lg:border-l border-white/10 p-10 lg:p-14 flex flex-col items-center justify-center text-center space-y-6">
-            <Reveal direction="right" className="flex flex-col items-center space-y-5">
-              <ArkoLogo variant="main" className="w-52 sm:w-60 h-auto" tone="silver" />
-              <p className="text-xs font-mono-tech uppercase tracking-[0.18em] text-[#7A7D82]">
-                {COMPANY_INFO.status}
+            <Reveal delay={0.08}>
+              <p className="text-[#C2C5C9] text-base sm:text-lg leading-relaxed">
+                {COMPANY_INFO.name} is headquartered at Five Star MIDC, Kagal, Kolhapur—one of
+                western India’s established engineering and foundry hubs. Our focus rests on
+                engineering clarity, metallurgical responsibility, and long-term partnerships with
+                industrial buyers and OEMs.
               </p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Vision, Mission & Business Philosophy */}
+      {/* 2. Vision, Mission & Philosophy */}
       <section className="w-full bg-transparent border-b border-white/10">
         <div className="edge-container py-16 lg:py-24">
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <StaggerItem className="bg-[#0B090C] border border-white/10 p-8 space-y-4">
-              <Target className="w-6 h-6 text-[#F36B21]" />
+            <StaggerItem className="bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-8 space-y-4">
+              <div className="flex items-center justify-between">
+                <Target className="w-6 h-6 text-[#FF7626]" />
+                <span className="font-mono-tech text-xs text-[#8E939B]">01</span>
+              </div>
               <h3 className="font-display text-2xl font-bold uppercase text-white">Our Vision</h3>
-              <p className="text-sm text-[#B7B7B7] leading-relaxed">
+              <p className="text-sm text-[#C2C5C9] leading-relaxed">
                 To establish a trusted, engineering-driven non-ferrous metal casting enterprise
-                recognized for metallurgical consistency, disciplined execution, and enduring
-                industrial partnerships.
+                recognized for metallurgical consistency and enduring industrial partnerships.
               </p>
             </StaggerItem>
 
-            <StaggerItem className="bg-[#0B090C] border border-white/10 p-8 space-y-4">
-              <Compass className="w-6 h-6 text-[#F36B21]" />
+            <StaggerItem className="bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-8 space-y-4">
+              <div className="flex items-center justify-between">
+                <Compass className="w-6 h-6 text-[#FF7626]" />
+                <span className="font-mono-tech text-xs text-[#8E939B]">02</span>
+              </div>
               <h3 className="font-display text-2xl font-bold uppercase text-white">Our Mission</h3>
-              <p className="text-sm text-[#B7B7B7] leading-relaxed">
+              <p className="text-sm text-[#C2C5C9] leading-relaxed">
                 To deliver precision-focused non-ferrous casting solutions through controlled
                 processes, transparent technical collaboration, and continuous operational
                 improvement.
               </p>
             </StaggerItem>
 
-            <StaggerItem className="bg-[#0B090C] border border-white/10 p-8 space-y-4">
-              <Shield className="w-6 h-6 text-[#F36B21]" />
+            <StaggerItem className="bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-8 space-y-4">
+              <div className="flex items-center justify-between">
+                <Shield className="w-6 h-6 text-[#FF7626]" />
+                <span className="font-mono-tech text-xs text-[#8E939B]">03</span>
+              </div>
               <h3 className="font-display text-2xl font-bold uppercase text-white">
                 Business Philosophy
               </h3>
-              <p className="text-sm text-[#B7B7B7] leading-relaxed">
+              <p className="text-sm text-[#C2C5C9] leading-relaxed">
                 Precision, strength, innovation, and reliability guide every decision—prioritizing
-                honest engineering communication, accountable governance, and sustainable value
-                creation.
+                honest engineering communication and accountable governance.
               </p>
             </StaggerItem>
           </StaggerGroup>
         </div>
       </section>
 
-      {/* Manufacturing Focus & Engineering Approach */}
+      {/* 3. Engineering & Manufacturing Focus (Image + Pillars) */}
       <section className="w-full bg-transparent border-b border-white/10">
-        <div className="edge-container py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <Reveal className="space-y-4">
-            <div className="inline-flex items-center gap-3">
-              <span className="h-[2px] w-7 bg-[#F36B21]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
-                Manufacturing Focus
-              </span>
-            </div>
-            <h3 className="font-display text-3xl font-bold uppercase text-white">
-              NON-FERROUS METALLURGY
-            </h3>
-            <p className="text-[#B7B7B7] text-base leading-relaxed">
-              Non-ferrous alloys—including aluminium, brass, bronze, copper, and zinc families—require
-              specialized melting control, degassing discipline, and thermal management distinct from
-              ferrous foundries. Our focus is aligned exclusively with non-ferrous casting
-              requirements.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.1} className="space-y-4">
-            <div className="inline-flex items-center gap-3">
-              <span className="h-[2px] w-7 bg-[#F36B21]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
+        <div className="edge-container py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF7626]">
                 Engineering Approach
               </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold uppercase text-white">
+                DRAWING-TO-CASTING ALIGNMENT
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <p className="text-[#C2C5C9] text-base leading-relaxed">
+                Non-ferrous alloys require specialized melting control, degassing discipline, and
+                thermal management. We emphasize early technical review of part geometry, alloy
+                selection, and inspection criteria before production.
+              </p>
+            </Reveal>
+
+            <div className="space-y-3 pt-2">
+              {[
+                'Dedicated focus on non-ferrous metal casting',
+                'Structured melt cleanliness and thermal discipline',
+                'Collaborative technical review of customer drawings',
+              ].map((point) => (
+                <div key={point} className="flex items-center gap-3 text-sm text-white">
+                  <CheckCircle2 className="w-4 h-4 text-[#FF7626] shrink-0" />
+                  <span>{point}</span>
+                </div>
+              ))}
             </div>
-            <h3 className="font-display text-3xl font-bold uppercase text-white">
-              DRAWING-TO-CASTING ALIGNMENT
-            </h3>
-            <p className="text-[#B7B7B7] text-base leading-relaxed">
-              Every industrial component begins with functional requirements: load, conductivity,
-              corrosion resistance, and machinability. We emphasize early technical review of
-              part geometry, alloy selection, and inspection criteria before production.
-            </p>
-          </Reveal>
+          </div>
+
+          <div className="lg:col-span-6 border border-white/10 overflow-hidden bg-[#141619]">
+            <img
+              src="/images/quality-inspection.jpg"
+              alt="Precision engineering and inspection"
+              loading="lazy"
+              className="w-full h-[320px] sm:h-[380px] object-cover"
+            />
+          </div>
         </div>
       </section>
 
-      {/* Leadership */}
+      {/* 4. Board of Directors */}
       <section className="w-full bg-transparent border-b border-white/10">
-        <div className="edge-container py-16 lg:py-24 max-w-5xl space-y-6">
+        <div className="edge-container py-16 lg:py-24 space-y-6">
           <Reveal>
             <div className="inline-flex items-center gap-3">
-              <Users className="w-4 h-4 text-[#F36B21]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
+              <Users className="w-4 h-4 text-[#FF7626]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF7626]">
                 Leadership
               </span>
             </div>
@@ -163,14 +167,14 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {COMPANY_INFO.directors.map((director, index) => (
               <Reveal key={director} delay={index * 0.06}>
-                <div className="bg-[rgba(18,16,19,0.76)] backdrop-blur-sm border border-white/10 p-5 flex items-center justify-between">
+                <div className="bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-5 flex items-center justify-between">
                   <div>
                     <p className="text-base font-semibold text-white">{director}</p>
-                    <p className="text-xs uppercase tracking-wider text-[#7A7D82] mt-0.5">
+                    <p className="text-xs uppercase tracking-wider text-[#8E939B] mt-0.5">
                       Director — {COMPANY_INFO.shortName}
                     </p>
                   </div>
-                  <span className="font-mono-tech text-xs text-[#F36B21]">0{index + 1}</span>
+                  <span className="font-mono-tech text-xs text-[#FF7626]">0{index + 1}</span>
                 </div>
               </Reveal>
             ))}
@@ -183,7 +187,7 @@ export const AboutPage: React.FC = () => {
         title="CONNECT WITH OUR LEADERSHIP & ENGINEERING TEAM"
         primaryLabel="Contact Us"
         primaryTo="/contact"
-        secondaryLabel="View Capabilities"
+        secondaryLabel="View Products"
         secondaryTo="/products"
       />
     </PageWrapper>

@@ -313,7 +313,7 @@ export const HomePage: React.FC = () => {
 
       {/* 5. WHY CHOOSE ARKO */}
       <section className="relative w-full bg-transparent border-b border-white/10 overflow-hidden">
-        <SectionBackdrop variant="molten" />
+        <SectionBackdrop variant="furnace" />
         <div className="relative z-10 edge-container py-16 lg:py-24 space-y-12">
           <Reveal className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-3">
