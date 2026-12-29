@@ -24,11 +24,7 @@ export const Navbar: React.FC = () => {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -38,62 +34,42 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'bg-[#090909]/95 backdrop-blur-md border-b border-white/10 py-3'
-          : 'bg-gradient-to-b from-[#090909]/85 via-[#090909]/45 to-transparent py-4'
+          ? 'bg-[#0B090C]/95 backdrop-blur-md border-b border-white/10 py-3'
+          : 'bg-gradient-to-b from-[#0B090C]/90 via-[#0B090C]/50 to-transparent py-4'
       }`}
     >
-      <div className="w-full px-4 sm:px-5 lg:px-6 flex items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Official ARKO Wordmark */}
         <Link
           to="/"
-          className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B21]"
+          className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B16]"
           aria-label="ARKO Multimet Home"
         >
-          <ArkoLogo variant="wordmark" className="h-9 sm:h-10 w-auto" tone="white" />
+          <ArkoLogo
+            variant="wordmark"
+            className="h-8 sm:h-9 lg:h-10 w-[112px] sm:w-[126px] lg:w-[140px]"
+            tone="white"
+          />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-7" aria-label="Main Navigation">
+        {/* Desktop Navigation (lg and above, all items visible without wrapping) */}
+        <nav
+          className="hidden lg:flex items-center gap-4 xl:gap-7"
+          aria-label="Main Navigation"
+        >
           {NAV_ITEMS.filter((item) => item.path !== '/contact').map((item) => {
             const isActive = location.pathname === item.path;
             return (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`group relative py-1.5 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors ${
+                className={`group relative py-1.5 whitespace-nowrap text-[12px] xl:text-[13px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-colors ${
                   isActive ? 'text-white' : 'text-[#B7B7B7] hover:text-white'
                 }`}
               >
                 {item.label}
                 <span
-                  className={`absolute left-0 bottom-0 h-[2px] bg-[#F36B21] transition-all duration-300 ${
-                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                />
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Compact Desktop / Tablet Navigation (lg to xl) */}
-        <nav className="hidden lg:flex xl:hidden items-center gap-5" aria-label="Primary Navigation">
-          {NAV_ITEMS.filter(
-            (item) =>
-              item.path !== '/contact' &&
-              item.path !== '/infrastructure'
-          ).map((item) => {
-            const isActive = location.pathname === item.path;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`group relative py-1.5 text-xs font-medium uppercase tracking-[0.1em] transition-colors ${
-                  isActive ? 'text-white' : 'text-[#B7B7B7] hover:text-white'
-                }`}
-              >
-                {item.label}
-                <span
-                  className={`absolute left-0 bottom-0 h-[2px] bg-[#F36B21] transition-all duration-300 ${
+                  className={`absolute left-0 bottom-0 h-[2px] bg-[#F36B16] transition-all duration-300 ${
                     isActive ? 'w-full' : 'w-0 group-hover:w-full'
                   }`}
                 />
@@ -103,10 +79,10 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Right CTA & Mobile Trigger */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/contact"
-            className="hidden sm:inline-flex items-center gap-2 bg-[#F36B21] hover:bg-[#FF7E38] text-white text-xs font-semibold uppercase tracking-[0.12em] px-5 py-2.5 transition-all duration-200"
+            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap bg-[#F36B16] hover:bg-[#FF8A24] text-white text-xs font-semibold uppercase tracking-[0.12em] px-4 lg:px-5 py-2.5 transition-all duration-200"
           >
             <span>Contact Us</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -115,7 +91,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center p-2 text-white border border-white/15 bg-[#111214]/80 hover:border-[#F36B21] transition-colors"
+            className="lg:hidden inline-flex items-center justify-center p-2 text-white border border-white/15 bg-[#171419]/90 hover:border-[#F36B16] transition-colors"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -124,15 +100,15 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Responsive Mobile & Tablet Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden fixed inset-x-0 top-[64px] bottom-0 bg-[#090909] border-t border-white/10 overflow-y-auto px-5 py-8 flex flex-col justify-between"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22 }}
+            className="lg:hidden absolute left-0 right-0 top-full h-[calc(100dvh-100%)] bg-[#0B090C]/98 backdrop-blur-lg border-t border-white/10 overflow-y-auto px-5 sm:px-8 py-6 flex flex-col justify-between"
           >
             <div className="flex flex-col divide-y divide-white/10">
               {NAV_ITEMS.map((item) => {
@@ -141,8 +117,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`py-4 flex items-center justify-between text-lg font-display uppercase tracking-[0.08em] ${
-                      isActive ? 'text-[#F36B21]' : 'text-white hover:text-[#F36B21]'
+                    className={`py-3.5 flex items-center justify-between text-lg font-display uppercase tracking-[0.08em] ${
+                      isActive ? 'text-[#F36B16]' : 'text-white hover:text-[#F36B16]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -152,10 +128,10 @@ export const Navbar: React.FC = () => {
               })}
               <Link
                 to="/careers"
-                className={`py-4 flex items-center justify-between text-lg font-display uppercase tracking-[0.08em] ${
+                className={`py-3.5 flex items-center justify-between text-lg font-display uppercase tracking-[0.08em] ${
                   location.pathname === '/careers'
-                    ? 'text-[#F36B21]'
-                    : 'text-[#B7B7B7] hover:text-[#F36B21]'
+                    ? 'text-[#F36B16]'
+                    : 'text-[#B7B7B7] hover:text-[#F36B16]'
                 }`}
               >
                 <span>Careers</span>
@@ -163,10 +139,10 @@ export const Navbar: React.FC = () => {
               </Link>
             </div>
 
-            <div className="pt-8 border-t border-white/10 space-y-4">
+            <div className="pt-6 pb-4 border-t border-white/10 space-y-4">
               <Link
                 to="/contact"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#F36B21] hover:bg-[#FF7E38] text-white text-sm font-semibold uppercase tracking-[0.12em] px-6 py-3.5 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#F36B16] hover:bg-[#FF8A24] text-white text-sm font-semibold uppercase tracking-[0.12em] px-6 py-3.5 transition-colors"
               >
                 <span>Send Technical Enquiry</span>
                 <ArrowUpRight className="w-4 h-4" />

@@ -42,7 +42,7 @@ export const ArkoLogo: React.FC<ArkoLogoProps> = ({
         viewBox="0 0 360 270"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={className}
+        className={`aspect-[4/3] shrink-0 ${className}`}
         role="img"
         aria-label="ARKO Multimet Private Limited"
       >
@@ -109,7 +109,7 @@ export const ArkoLogo: React.FC<ArkoLogoProps> = ({
       viewBox="0 0 360 104"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`aspect-[360/104] shrink-0 ${className}`}
       role="img"
       aria-label="ARKO Multimet"
     >
