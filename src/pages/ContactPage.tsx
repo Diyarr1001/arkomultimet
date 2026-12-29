@@ -194,11 +194,11 @@ export const ContactPage: React.FC = () => {
                         className="w-full bg-[#0B090C] border border-white/15 focus:border-[#F36B21] focus:outline-none px-4 py-3 text-sm text-white"
                       >
                         <option value="General Business Enquiry">General Business Enquiry</option>
-                        <option value="Aluminium Casting">Aluminium Casting</option>
-                        <option value="Brass Casting">Brass Casting</option>
-                        <option value="Bronze Casting">Bronze Casting</option>
-                        <option value="Copper Alloy Casting">Copper Alloy Casting</option>
-                        <option value="Zinc Alloy Casting">Zinc Alloy Casting</option>
+                        <option value="CRC Low Mn">CRC Low Mn</option>
+                        <option value="CRC High Mn">CRC High Mn</option>
+                        <option value="Copper 99%">Copper 99%</option>
+                        <option value="Copper 92%">Copper 92%</option>
+                        <option value="Fish Cutting">Fish Cutting</option>
                         <option value="Partnership & Vendor Registration">
                           Partnership &amp; Vendor Registration
                         </option>
