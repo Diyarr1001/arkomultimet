@@ -4,7 +4,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
+  Mail,
+  MessageCircle,
+  MoveUpRight,
   ShieldCheck,
   Flame,
   Layers,
@@ -94,32 +96,21 @@ export const HomePage: React.FC = () => {
             >
               <Link
                 to="/products"
-                className="inline-flex items-center gap-3 bg-[#F36B16] hover:bg-[#FF8A24] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-colors"
+                className="group inline-flex items-center gap-3 rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
               >
                 <span>Explore Our Products</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 border border-white/25 hover:border-[#F36B16] bg-[#171419]/75 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-colors"
+                className="group inline-flex items-center gap-3 rounded-sm border border-white/30 hover:border-[#FF7626] bg-[#202327]/80 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
               >
+                <Mail className="w-4 h-4 text-[#FF7626]" />
                 <span>Contact Our Team</span>
               </Link>
             </motion.div>
           </div>
         </div>
-
-        <a
-          href="#about-arko"
-          aria-label="Scroll to About ARKO"
-          className="relative z-10 w-full border-t border-white/10 bg-[#0B090C]/70 backdrop-blur-sm py-3 px-6 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#B7B7B7] hover:text-white transition-colors"
-        >
-          <span>Precision • Strength • Innovation • Reliability</span>
-          <span className="inline-flex items-center gap-2 text-[#F36B16]">
-            <span>Scroll</span>
-            <ChevronDown className="w-4 h-4 animate-bounce" />
-          </span>
-        </a>
       </section>
 
       {/* 2. SHORT ABOUT ARKO INTRODUCTION */}
@@ -232,14 +223,16 @@ export const HomePage: React.FC = () => {
                 <div className="px-6 pb-6 pt-2 flex items-center gap-3">
                   <Link
                     to={`/products/${product.slug}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 border border-white/20 hover:border-[#F36B16] text-white text-xs font-semibold uppercase tracking-[0.1em] px-3 py-2.5 transition-colors"
+                    className="group/btn flex-1 inline-flex items-center justify-center gap-1.5 rounded-sm border border-white/25 hover:border-[#FF7626] bg-[#202327]/70 text-white text-xs font-semibold uppercase tracking-[0.1em] px-3 py-2.5 transition-all"
                   >
                     <span>View Details</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </Link>
                   <Link
                     to={`/contact?product=${encodeURIComponent(product.name)}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#F36B16] hover:bg-[#FF8A24] text-white text-xs font-semibold uppercase tracking-[0.1em] px-3 py-2.5 transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs font-semibold uppercase tracking-[0.1em] px-3 py-2.5 transition-all"
                   >
+                    <MessageCircle className="w-3.5 h-3.5" />
                     <span>Enquire Now</span>
                   </Link>
                 </div>
@@ -268,10 +261,10 @@ export const HomePage: React.FC = () => {
             <Reveal delay={0.1}>
               <Link
                 to="/manufacturing"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F36B16] hover:text-white transition-colors"
+                className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#FF7626] hover:text-white transition-colors"
               >
                 <span>Explore Casting Process</span>
-                <ArrowRight className="w-4 h-4" />
+                <MoveUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </Reveal>
           </div>

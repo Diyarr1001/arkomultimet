@@ -29,23 +29,23 @@ export const SectionBackdrop: React.FC<SectionBackdropProps> = ({ variant }) => 
     molten: {
       src: '/images/hero-foundry.jpg',
       position: 'object-right lg:object-center',
-      opacity: 'opacity-85',
-      grade: 'contrast-115 saturate-115',
-      overlay: 'bg-gradient-to-r from-[#0B090C]/80 via-[#0B090C]/35 to-transparent',
+      opacity: 'opacity-90',
+      grade: 'contrast-110 saturate-115 brightness-105',
+      overlay: 'bg-gradient-to-r from-[#090A0C]/75 via-[#090A0C]/30 to-transparent',
     },
     factory: {
       src: '/images/bg-factory-hero.jpg',
       position: 'object-center',
-      opacity: 'opacity-70',
+      opacity: 'opacity-75',
       grade: 'industrial-amber-grade',
-      overlay: 'bg-[rgba(8,7,9,0.48)]',
+      overlay: 'bg-[rgba(9,10,12,0.42)]',
     },
     furnace: {
       src: '/images/hero-furnace.jpg',
       position: 'object-center',
-      opacity: 'opacity-75',
-      grade: 'contrast-110 saturate-110',
-      overlay: 'bg-[rgba(8,7,9,0.48)]',
+      opacity: 'opacity-80',
+      grade: 'contrast-110 saturate-110 brightness-105',
+      overlay: 'bg-[rgba(9,10,12,0.42)]',
     },
   }[variant];
 

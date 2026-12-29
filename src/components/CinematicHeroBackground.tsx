@@ -81,16 +81,16 @@ export const CinematicHeroBackground: React.FC<CinematicHeroBackgroundProps> = (
         </video>
       )}
 
-      {/* Dramatic orange & amber industrial lighting wash */}
+      {/* Warm orange & amber industrial lighting wash */}
       <div
-        className="absolute inset-0 bg-gradient-to-tr from-[#0B090C]/70 via-[#F36B16]/12 to-[#FF8A24]/18 mix-blend-screen pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-tr from-[#090A0C]/45 via-[#FF7626]/12 to-[#FF8E47]/16 mix-blend-screen pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Semi-transparent black overlay & balanced #0B090C edge fades so factory lights shine through */}
-      <div className="absolute inset-0 bg-[rgba(0,0,0,0.28)]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B090C]/85 via-[#0B090C]/40 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B090C] via-transparent to-[#0B090C]/55" />
+      {/* Balanced overlay for crisp readability without dimming factory/molten highlights */}
+      <div className="absolute inset-0 bg-[rgba(9,10,12,0.22)]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#090A0C]/80 via-[#090A0C]/35 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#090A0C] via-transparent to-[#090A0C]/45" />
 
       {/* Subtle atmospheric smoke & warm orange horizon glow */}
       <div

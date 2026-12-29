@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArkoLogo } from './ArkoLogo';
 import { NAV_ITEMS } from '../data/company';
@@ -82,10 +82,10 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/contact"
-            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap bg-[#F36B16] hover:bg-[#FF8A24] text-white text-xs font-semibold uppercase tracking-[0.12em] px-4 lg:px-5 py-2.5 transition-all duration-200"
+            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs font-semibold uppercase tracking-[0.12em] px-4 lg:px-5 py-2.5 transition-all duration-200"
           >
+            <Mail className="w-3.5 h-3.5" />
             <span>Contact Us</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
 
           <button

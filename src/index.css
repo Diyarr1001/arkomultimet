@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #0B090C;
-  --color-bg-secondary: #171419;
-  --color-bg-surface: #1A1B1D;
-  --color-accent-orange: #F36B16;
-  --color-accent-orange-hover: #FF8A24;
+  --color-bg-primary: #090A0C;
+  --color-bg-secondary: #141619;
+  --color-bg-surface: #202327;
+  --color-accent-orange: #FF7626;
+  --color-accent-orange-hover: #FF8E47;
   --color-text-primary: #FFFFFF;
-  --color-text-secondary: #B7B7B7;
-  --color-text-muted: #7A7D82;
+  --color-text-secondary: #C2C5C9;
+  --color-text-muted: #8E939B;
   --font-display: "Barlow Condensed", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -16,7 +16,7 @@
 
 @layer base {
   html {
-    background-color: #0B090C;
+    background-color: #090A0C;
     color: #ffffff;
     font-family: "Inter", sans-serif;
     scroll-behavior: smooth;
@@ -24,7 +24,7 @@
   }
 
   body {
-    background-color: #0B090C;
+    background-color: #090A0C;
     color: #ffffff;
     overflow-x: hidden;
     margin: 0;
@@ -32,7 +32,7 @@
   }
 
   ::selection {
-    background-color: #F36B16;
+    background-color: #FF7626;
     color: #ffffff;
   }
 }
@@ -116,13 +116,13 @@
 
 /* Warm amber/orange cinematic grading for night factory photography */
 .industrial-amber-grade {
-  filter: saturate(1.22) contrast(1.12) sepia(0.24) hue-rotate(-14deg) brightness(0.96);
+  filter: saturate(1.22) contrast(1.1) sepia(0.18) hue-rotate(-12deg) brightness(1.08);
 }
 
-/* Translucent dark charcoal card surface so industrial backgrounds show through */
+/* Translucent dark charcoal card surface (#202327) with crisp contrast */
 .industrial-card-translucent {
-  background-color: rgba(18, 16, 19, 0.76);
-  backdrop-filter: blur(6px);
+  background-color: rgba(32, 35, 39, 0.84);
+  backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';
 
@@ -49,16 +49,17 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
                 to={primaryTo}
-                className="inline-flex items-center gap-2.5 bg-[#F36B21] hover:bg-[#FF7E38] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-colors"
+                className="group inline-flex items-center gap-2.5 rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
               >
+                <Mail className="w-4 h-4" />
                 <span>{primaryLabel}</span>
-                <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to={secondaryTo}
-                className="inline-flex items-center gap-2.5 border border-white/20 hover:border-[#F36B21] bg-[#1A1B1D]/70 text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-colors"
+                className="group inline-flex items-center gap-2.5 rounded-sm border border-white/25 hover:border-[#FF7626] bg-[#202327]/80 text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
               >
                 <span>{secondaryLabel}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>

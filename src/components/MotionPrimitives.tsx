@@ -119,15 +119,15 @@ export const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children 
     >
       {/* Continuous subtle industrial background flowing behind all sections */}
       <div
-        className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0B090C]"
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#090A0C]"
         aria-hidden="true"
       >
         <img
           src="/images/bg-factory-hero.jpg"
           alt=""
-          className="w-full h-full object-cover object-center opacity-30 industrial-amber-grade"
+          className="w-full h-full object-cover object-center opacity-35 industrial-amber-grade"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B090C]/70 via-[#0B090C]/55 to-[#0B090C]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#090A0C]/65 via-[#090A0C]/45 to-[#090A0C]/75" />
       </div>
       <div className="relative z-10">{children}</div>
     </motion.main>

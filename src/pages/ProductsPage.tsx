@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
@@ -80,17 +80,17 @@ export const ProductsPage: React.FC = () => {
                 <div className="px-6 pb-6 pt-2 flex items-center gap-3">
                   <Link
                     to={`/products/${product.slug}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 border border-white/20 hover:border-[#F36B16] text-white text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5 transition-colors"
+                    className="group/btn flex-1 inline-flex items-center justify-center gap-1.5 rounded-sm border border-white/25 hover:border-[#FF7626] bg-[#202327]/70 text-white text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5 transition-all"
                   >
                     <span>View Details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </Link>
                   <Link
                     to={`/contact?product=${encodeURIComponent(product.name)}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#F36B16] hover:bg-[#FF8A24] text-white text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5 transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5 transition-all"
                   >
+                    <MessageCircle className="w-3.5 h-3.5" />
                     <span>Enquire Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </StaggerItem>
