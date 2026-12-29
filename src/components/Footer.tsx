@@ -6,7 +6,7 @@ import { COMPANY_INFO } from '../data/company';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 w-full bg-[#0B090C]/95 backdrop-blur-md border-t border-white/10 text-[#B7B7B7]">
+    <footer className="relative z-10 mt-auto w-full bg-[#0B090C]/95 backdrop-blur-md border-t border-white/10 text-[#B7B7B7]">
       <div className="edge-container py-14 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
@@ -15,14 +15,10 @@ export const Footer: React.FC = () => {
               <ArkoLogo variant="main" className="h-24 w-[128px]" tone="silver" />
             </Link>
             <p className="text-sm leading-relaxed text-[#B7B7B7] max-w-sm">
-              {COMPANY_INFO.name} is an industrial enterprise registered in the casting of
-              non-ferrous metals ({COMPANY_INFO.nicCode}), focused on precision engineering,
-              metallurgical discipline, and dependable industrial partnerships.
+              {COMPANY_INFO.name} is an industrial enterprise specializing in the casting of
+              non-ferrous metals, focused on precision engineering, metallurgical discipline, and
+              dependable industrial partnerships.
             </p>
-            <div className="pt-1 flex items-center gap-3 text-xs font-mono-tech text-[#7A7D82]">
-              <span className="inline-block w-2 h-2 bg-[#F36B16] shrink-0" />
-              <span>CIN: {COMPANY_INFO.cin}</span>
-            </div>
           </div>
 
           {/* Navigation Column */}
@@ -142,6 +138,9 @@ export const Footer: React.FC = () => {
             </Link>
             <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
               Terms and Conditions
+            </Link>
+            <Link to="/admin" className="hover:text-[#F36B16] transition-colors">
+              Admin
             </Link>
           </div>
         </div>

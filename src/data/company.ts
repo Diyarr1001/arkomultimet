@@ -1,14 +1,9 @@
 export const COMPANY_INFO = {
   name: 'ARKO Multimet Private Limited',
   shortName: 'ARKO Multimet',
-  cin: 'U24320PN2026PTC262586',
-  status: 'Active, Unlisted Private Limited Company',
-  incorporationDate: '17 November 2026',
-  roc: 'RoC-Pune',
+  status: 'Private Limited Company',
   nicCode: 'NIC 24320',
   primaryActivity: 'Casting of non-ferrous metals',
-  authorizedCapital: '₹1,00,000',
-  paidUpCapital: '₹1,00,000',
   directors: [
     'Satyajeet Sanjay Patil',
     'Nilam Satyajeet Patil',
@@ -31,7 +26,7 @@ export const COMPANY_INFO = {
 export const NAV_ITEMS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  { label: 'Capabilities', path: '/products' },
+  { label: 'Products', path: '/products' },
   { label: 'Industries', path: '/industries' },
   { label: 'Manufacturing', path: '/manufacturing' },
   { label: 'Quality', path: '/quality' },

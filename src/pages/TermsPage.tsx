@@ -21,7 +21,7 @@ export const TermsPage: React.FC = () => {
               TERMS AND CONDITIONS
             </h1>
             <p className="text-xs font-mono-tech text-[#7A7D82]">
-              {COMPANY_INFO.name} • CIN: {COMPANY_INFO.cin}
+              {COMPANY_INFO.name}
             </p>
           </Reveal>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Shield, Target, Users, FileCheck2 } from 'lucide-react';
+import { Compass, Shield, Target, Users } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
@@ -145,79 +145,35 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Leadership & Corporate Identity Details */}
+      {/* Leadership */}
       <section className="w-full bg-transparent border-b border-white/10">
-        <div className="edge-container py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Board of Directors */}
-          <div className="lg:col-span-5 space-y-6">
-            <Reveal>
-              <div className="inline-flex items-center gap-3">
-                <Users className="w-4 h-4 text-[#F36B21]" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
-                  Leadership
-                </span>
-              </div>
-              <h3 className="mt-2 font-display text-3xl font-bold uppercase text-white">
-                BOARD OF DIRECTORS
-              </h3>
-            </Reveal>
-
-            <div className="space-y-3">
-              {COMPANY_INFO.directors.map((director, index) => (
-                <Reveal key={director} delay={index * 0.06}>
-                  <div className="bg-[#0B090C] border border-white/10 p-5 flex items-center justify-between">
-                    <div>
-                      <p className="text-base font-semibold text-white">{director}</p>
-                      <p className="text-xs uppercase tracking-wider text-[#7A7D82] mt-0.5">
-                        Director — {COMPANY_INFO.shortName}
-                      </p>
-                    </div>
-                    <span className="font-mono-tech text-xs text-[#F36B21]">0{index + 1}</span>
-                  </div>
-                </Reveal>
-              ))}
+        <div className="edge-container py-16 lg:py-24 max-w-5xl space-y-6">
+          <Reveal>
+            <div className="inline-flex items-center gap-3">
+              <Users className="w-4 h-4 text-[#F36B21]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
+                Leadership
+              </span>
             </div>
-          </div>
+            <h3 className="mt-2 font-display text-3xl font-bold uppercase text-white">
+              BOARD OF DIRECTORS
+            </h3>
+          </Reveal>
 
-          {/* Corporate Identity Table */}
-          <div className="lg:col-span-7 space-y-6">
-            <Reveal>
-              <div className="inline-flex items-center gap-3">
-                <FileCheck2 className="w-4 h-4 text-[#F36B21]" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
-                  Verified Registry Information
-                </span>
-              </div>
-              <h3 className="mt-2 font-display text-3xl font-bold uppercase text-white">
-                CORPORATE IDENTITY DETAILS
-              </h3>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="bg-[#0B090C] border border-white/10 divide-y divide-white/10 text-sm">
-                {[
-                  ['Company Name', COMPANY_INFO.name],
-                  ['Corporate Identity Number (CIN)', COMPANY_INFO.cin],
-                  ['Company Status', COMPANY_INFO.status],
-                  ['Date of Incorporation', COMPANY_INFO.incorporationDate],
-                  ['Registrar of Companies', COMPANY_INFO.roc],
-                  ['Industry Classification', `${COMPANY_INFO.nicCode} – ${COMPANY_INFO.primaryActivity}`],
-                  ['Authorized Capital', COMPANY_INFO.authorizedCapital],
-                  ['Paid-up Capital', COMPANY_INFO.paidUpCapital],
-                  ['Registered Address', COMPANY_INFO.address.full],
-                ].map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 px-5 py-3.5"
-                  >
-                    <span className="sm:col-span-5 text-[#7A7D82] font-medium">{label}</span>
-                    <span className="sm:col-span-7 text-white font-mono-tech text-xs sm:text-sm">
-                      {value}
-                    </span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {COMPANY_INFO.directors.map((director, index) => (
+              <Reveal key={director} delay={index * 0.06}>
+                <div className="bg-[rgba(18,16,19,0.76)] backdrop-blur-sm border border-white/10 p-5 flex items-center justify-between">
+                  <div>
+                    <p className="text-base font-semibold text-white">{director}</p>
+                    <p className="text-xs uppercase tracking-wider text-[#7A7D82] mt-0.5">
+                      Director — {COMPANY_INFO.shortName}
+                    </p>
                   </div>
-                ))}
-              </div>
-            </Reveal>
+                  <span className="font-mono-tech text-xs text-[#F36B21]">0{index + 1}</span>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

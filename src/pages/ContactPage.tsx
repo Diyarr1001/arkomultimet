@@ -4,6 +4,7 @@ import { MapPin, Mail, Phone, Send, CheckCircle2, Building2 } from 'lucide-react
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal } from '../components/MotionPrimitives';
 import { COMPANY_INFO } from '../data/company';
+import { getPublishedProducts } from '../data/productStore';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ContactPage: React.FC = () => {
@@ -12,7 +13,9 @@ export const ContactPage: React.FC = () => {
     'Contact ARKO Multimet Private Limited at Plot No. D-176, Five Star MIDC, Kagal, Kolhapur, Maharashtra – 416216, India.'
   );
   const [searchParams] = useSearchParams();
-  const initialSubject = searchParams.get('subject') || 'General Business Enquiry';
+  const initialSubject =
+    searchParams.get('product') || searchParams.get('subject') || 'General Business Enquiry';
+  const publishedProducts = getPublishedProducts();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -194,11 +197,11 @@ export const ContactPage: React.FC = () => {
                         className="w-full bg-[#0B090C] border border-white/15 focus:border-[#F36B21] focus:outline-none px-4 py-3 text-sm text-white"
                       >
                         <option value="General Business Enquiry">General Business Enquiry</option>
-                        <option value="CRC Low Mn">CRC Low Mn</option>
-                        <option value="CRC High Mn">CRC High Mn</option>
-                        <option value="Copper 99%">Copper 99%</option>
-                        <option value="Copper 92%">Copper 92%</option>
-                        <option value="Fish Cutting">Fish Cutting</option>
+                        {publishedProducts.map((p) => (
+                          <option key={p.id} value={p.name}>
+                            {p.name}
+                          </option>
+                        ))}
                         <option value="Partnership & Vendor Registration">
                           Partnership &amp; Vendor Registration
                         </option>

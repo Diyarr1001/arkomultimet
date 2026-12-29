@@ -6,6 +6,8 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ProductsPage } from './pages/ProductsPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { AdminPage } from './pages/AdminPage';
 import { ManufacturingPage } from './pages/ManufacturingPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { QualityPage } from './pages/QualityPage';
@@ -41,7 +43,9 @@ const AppRoutes: React.FC = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:slug" element={<ProductDetailPage />} />
         <Route path="/capabilities" element={<ProductsPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="/manufacturing" element={<ManufacturingPage />} />
         <Route path="/industries" element={<IndustriesPage />} />
         <Route path="/quality" element={<QualityPage />} />
