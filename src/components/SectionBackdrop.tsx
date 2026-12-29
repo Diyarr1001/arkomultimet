@@ -36,16 +36,16 @@ export const SectionBackdrop: React.FC<SectionBackdropProps> = ({ variant }) => 
     factory: {
       src: '/images/bg-factory-hero.jpg',
       position: 'object-center',
-      opacity: 'opacity-75',
+      opacity: 'opacity-65',
       grade: 'industrial-amber-grade',
-      overlay: 'bg-[rgba(9,10,12,0.42)]',
+      overlay: 'bg-gradient-to-r from-[#090A0C]/90 via-[#090A0C]/70 to-[#090A0C]/50',
     },
     furnace: {
       src: '/images/hero-furnace.jpg',
       position: 'object-center',
-      opacity: 'opacity-80',
-      grade: 'contrast-110 saturate-110 brightness-105',
-      overlay: 'bg-[rgba(9,10,12,0.42)]',
+      opacity: 'opacity-65',
+      grade: 'contrast-110 saturate-110',
+      overlay: 'bg-gradient-to-r from-[#090A0C]/90 via-[#090A0C]/70 to-[#090A0C]/50',
     },
   }[variant];
 

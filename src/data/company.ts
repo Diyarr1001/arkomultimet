@@ -5,9 +5,9 @@ export const COMPANY_INFO = {
   nicCode: 'NIC 24320',
   primaryActivity: 'Casting of non-ferrous metals',
   directors: [
+    'Yash Ramesh Mane',
     'Satyajeet Sanjay Patil',
     'Nilam Satyajeet Patil',
-    'Yash Ramesh Mane',
   ],
   address: {
     line1: 'Plot No. D-176, Five Star MIDC,',
