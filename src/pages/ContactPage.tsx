@@ -23,10 +23,38 @@ export const ContactPage: React.FC = () => {
     email: '',
     phone: '',
     enquiryType: initialSubject,
+    materialRequirements: '',
+    componentDescription: '',
+    quantity: '',
     message: '',
+    website: '', // honeypot spam field
   });
+  const [drawingFile, setDrawingFile] = useState<File | null>(null);
+  const [drawingError, setDrawingError] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      setDrawingFile(null);
+      setDrawingError('');
+      return;
+    }
+    const allowed = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+    if (!allowed.includes(file.type) && !/\.(pdf|png|jpe?g|webp|dxf|dwg|step|stp)$/i.test(file.name)) {
+      setDrawingError('Accepted formats: PDF, PNG, JPG, WEBP, DXF, DWG, STEP.');
+      setDrawingFile(null);
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setDrawingError('File size must be under 10 MB.');
+      setDrawingFile(null);
+      return;
+    }
+    setDrawingError('');
+    setDrawingFile(file);
+  };
 
   const validate = () => {
     const nextErrors: Record<string, string> = {};
@@ -43,7 +71,8 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (formData.website) return; // silently ignore bot submissions
+    if (!validate() || drawingError) return;
     setSubmitted(true);
   };
 
@@ -83,21 +112,28 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <p className="text-sm text-[#B7B7B7] leading-relaxed">
                       Thank you, <span className="text-white font-medium">{formData.name}</span>.
-                      Your enquiry regarding{' '}
+                      Your quotation enquiry for{' '}
                       <span className="text-white font-medium">{formData.enquiryType}</span> has
-                      been logged for review by our team.
+                      been validated locally. Connect this form to your production email or API
+                      endpoint to deliver submissions to your sales team.
                     </p>
                     <button
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
+                        setDrawingFile(null);
+                        setDrawingError('');
                         setFormData({
                           name: '',
                           company: '',
                           email: '',
                           phone: '',
                           enquiryType: 'General Business Enquiry',
+                          materialRequirements: '',
+                          componentDescription: '',
+                          quantity: '',
                           message: '',
+                          website: '',
                         });
                       }}
                       className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F36B21] hover:text-white transition-colors"
@@ -206,6 +242,98 @@ export const ContactPage: React.FC = () => {
                           Partnership &amp; Vendor Registration
                         </option>
                       </select>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="materialRequirements"
+                          className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#B7B7B7]"
+                        >
+                          Material Requirements
+                        </label>
+                        <input
+                          id="materialRequirements"
+                          type="text"
+                          value={formData.materialRequirements}
+                          onChange={(e) =>
+                            setFormData({ ...formData, materialRequirements: e.target.value })
+                          }
+                          placeholder="e.g. Copper 99%, CRC Low Mn, alloy spec"
+                          className="w-full bg-[#0B090C] border border-white/15 focus:border-[#F36B21] focus:outline-none px-4 py-3 text-sm text-white placeholder:text-[#7A7D82]"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="quantity"
+                          className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#B7B7B7]"
+                        >
+                          Estimated Quantity
+                        </label>
+                        <input
+                          id="quantity"
+                          type="text"
+                          value={formData.quantity}
+                          onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+                          placeholder="e.g. 500 pcs or 2 MT"
+                          className="w-full bg-[#0B090C] border border-white/15 focus:border-[#F36B21] focus:outline-none px-4 py-3 text-sm text-white placeholder:text-[#7A7D82]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="componentDescription"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#B7B7B7]"
+                      >
+                        Component Description
+                      </label>
+                      <input
+                        id="componentDescription"
+                        type="text"
+                        value={formData.componentDescription}
+                        onChange={(e) =>
+                          setFormData({ ...formData, componentDescription: e.target.value })
+                        }
+                        placeholder="Part name, approximate dimensions, or application"
+                        className="w-full bg-[#0B090C] border border-white/15 focus:border-[#F36B21] focus:outline-none px-4 py-3 text-sm text-white placeholder:text-[#7A7D82]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="drawingUpload"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#B7B7B7]"
+                      >
+                        Technical Drawing Upload (optional)
+                      </label>
+                      <input
+                        id="drawingUpload"
+                        type="file"
+                        accept=".pdf,.png,.jpg,.jpeg,.webp,.dxf,.dwg,.step,.stp"
+                        onChange={handleFileChange}
+                        className="w-full bg-[#0B090C] border border-white/15 px-4 py-2.5 text-xs text-[#B7B7B7] file:mr-4 file:border-0 file:bg-[#202327] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#F36B21]"
+                      />
+                      <p className="text-[11px] text-[#7A7D82]">
+                        PDF, PNG, JPG, WEBP, DXF, DWG, or STEP (max 10 MB).
+                      </p>
+                      {drawingFile && (
+                        <p className="text-xs text-[#C2C5C9]">Selected: {drawingFile.name}</p>
+                      )}
+                      {drawingError && <p className="text-xs text-[#F36B21]">{drawingError}</p>}
+                    </div>
+
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input
+                        id="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                      />
                     </div>
 
                     <div className="space-y-1.5">

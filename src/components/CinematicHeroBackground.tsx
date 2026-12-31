@@ -1,21 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 const HERO_SLIDES = [
   {
-    src: '/images/bg-factory-hero.jpg',
-    alt: 'Industrial manufacturing complex at night with chimneys and orange illumination',
-    grade: 'industrial-amber-grade',
+    src: '/images/hero-foundry-1280.webp',
+    fallback: '/images/hero-foundry.jpg',
+    alt: 'Illustrative non-ferrous molten metal pouring inside a foundry',
   },
   {
-    src: '/images/hero-foundry.jpg',
-    alt: 'Molten metal pouring with glowing orange sparks in dark foundry',
-    grade: 'contrast-110 brightness-90',
-  },
-  {
-    src: '/images/hero-furnace.jpg',
-    alt: 'Industrial induction melting furnace glowing warm orange',
-    grade: 'contrast-110 brightness-90',
+    src: '/images/hero-furnace-1280.webp',
+    fallback: '/images/hero-furnace.jpg',
+    alt: 'Illustrative industrial melting furnace glowing warm orange',
   },
 ];
 
@@ -29,49 +24,50 @@ export const CinematicHeroBackground: React.FC<CinematicHeroBackgroundProps> = (
   const [activeIndex, setActiveIndex] = useState(0);
   const [videoReady, setVideoReady] = useState(false);
   const prefersReduced = useReducedMotion();
-  const { scrollY } = useScroll();
-  const parallaxY = useTransform(scrollY, [0, 800], [0, prefersReduced ? 0 : 72]);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || videoReady) return;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 7500);
+    }, 8000);
     return () => clearInterval(interval);
-  }, [prefersReduced]);
+  }, [prefersReduced, videoReady]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#0B090C]">
-      {/* Subtle parallax + slow zoom industrial factory & foundry crossfade */}
-      <motion.div style={{ y: parallaxY }} className="absolute inset-0">
+    <div className="absolute inset-0 overflow-hidden bg-[#0D0E10]">
+      <div className="absolute inset-0">
         <AnimatePresence mode="sync">
           <motion.div
             key={HERO_SLIDES[activeIndex].src}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.8, ease: 'easeInOut' }}
+            transition={{ duration: prefersReduced ? 0 : 1.4, ease: 'easeInOut' }}
             className="absolute inset-0"
           >
-            <img
-              src={HERO_SLIDES[activeIndex].src}
-              alt={HERO_SLIDES[activeIndex].alt}
-              className={`w-full h-full object-cover object-center ${HERO_SLIDES[activeIndex].grade} ${
-                prefersReduced ? '' : 'animate-ken-burns'
-              }`}
-            />
+            <picture className="w-full h-full block">
+              <source srcSet={HERO_SLIDES[activeIndex].src} type="image/webp" />
+              <img
+                src={HERO_SLIDES[activeIndex].fallback}
+                alt={HERO_SLIDES[activeIndex].alt}
+                className={`w-full h-full object-cover object-center ${
+                  prefersReduced ? '' : 'animate-ken-burns'
+                }`}
+              />
+            </picture>
           </motion.div>
         </AnimatePresence>
-      </motion.div>
+      </div>
 
-      {/* Optional background video layer */}
+      {/* Optional real plant video layer with poster fallback */}
       {videoSrc && (
         <video
           autoPlay
           muted
           loop
           playsInline
-          poster="/images/bg-factory-hero.jpg"
+          preload="metadata"
+          poster="/images/hero-foundry-1280.webp"
           onCanPlayThrough={() => setVideoReady(true)}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
             videoReady ? 'opacity-100' : 'opacity-0'
@@ -81,26 +77,14 @@ export const CinematicHeroBackground: React.FC<CinematicHeroBackgroundProps> = (
         </video>
       )}
 
-      {/* Warm orange & amber industrial lighting wash */}
+      {/* Restrained graphite/charcoal scrims for WCAG AA text contrast */}
+      <div className="absolute inset-0 bg-[#0D0E10]/55" aria-hidden="true" />
       <div
-        className="absolute inset-0 bg-gradient-to-tr from-[#090A0C]/45 via-[#FF7626]/12 to-[#FF8E47]/16 mix-blend-screen pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Balanced overlay for crisp readability without dimming factory/molten highlights */}
-      <div className="absolute inset-0 bg-[rgba(9,10,12,0.22)]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#090A0C]/80 via-[#090A0C]/35 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#090A0C] via-transparent to-[#090A0C]/45" />
-
-      {/* Subtle atmospheric smoke & warm orange horizon glow */}
-      <div
-        className={`absolute -bottom-28 right-0 w-[680px] h-[460px] rounded-full bg-[#F36B16]/18 blur-[150px] pointer-events-none ${
-          prefersReduced ? '' : 'animate-smoke-drift'
-        }`}
+        className="absolute inset-0 bg-gradient-to-r from-[#0D0E10]/92 via-[#0D0E10]/65 to-[#0D0E10]/25"
         aria-hidden="true"
       />
       <div
-        className="absolute top-1/4 left-1/3 w-[520px] h-[320px] rounded-full bg-[#FF8A24]/10 blur-[140px] pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-t from-[#0D0E10] via-transparent to-[#0D0E10]/45"
         aria-hidden="true"
       />
     </div>

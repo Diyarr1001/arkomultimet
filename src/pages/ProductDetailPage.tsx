@@ -68,13 +68,18 @@ export const ProductDetailPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             {/* Image Gallery */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="border border-white/10 bg-[rgba(18,16,19,0.76)] overflow-hidden aspect-[4/3]">
+              <div className="border border-white/10 bg-[#141619] overflow-hidden aspect-[4/3]">
                 <img
                   src={product.images[activeImage] || product.images[0]}
-                  alt={product.name}
+                  alt={`${product.name} — illustrative industrial image`}
                   className="w-full h-full object-cover"
                 />
               </div>
+              {product.verificationNote && (
+                <p className="text-xs text-[#8E939B]">
+                  Note: {product.verificationNote}
+                </p>
+              )}
               {product.images.length > 1 && (
                 <div className="flex flex-wrap gap-3">
                   {product.images.map((img, idx) => (

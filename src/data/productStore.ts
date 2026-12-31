@@ -17,6 +17,7 @@ export interface Product {
   featured: boolean;
   published: boolean;
   updatedAt: string;
+  verificationNote?: string;
 }
 
 const STORAGE_KEY = 'arko_multimet_products_v1';
@@ -28,24 +29,27 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'CRC Low Mn',
     category: 'CRC Grades',
     shortDescription:
-      'Low-manganese industrial charge material graded for controlled metallurgical melting and alloy preparation.',
+      'Low-manganese industrial charge material graded for melting and alloy preparation.',
     description:
-      'CRC Low Mn is supplied for controlled metallurgical charging and precision alloy preparation where low manganese content is required. Configurable specifications and commercial details can be updated through the admin panel.',
-    images: ['/images/casting-aluminium.jpg'],
+      'CRC Low Mn is supplied as charge material for melting and alloy preparation where low manganese content is specified. Detailed chemical composition, sizing, weight tolerances, and commercial terms are available on quotation and pending final approval.',
+    images: ['/images/casting-aluminium-640.webp'],
     specifications: [
-      { label: 'Product Name', value: 'CRC Low Mn' },
+      { label: 'Material / Grade', value: 'CRC Low Mn (chemical limits pending approval)' },
       { label: 'Category', value: 'CRC Grades' },
-      { label: 'Availability', value: 'Configurable via Admin' },
+      { label: 'Dimensions / Form', value: 'Pending confirmation' },
+      { label: 'Unit / Batch Weight', value: 'Pending confirmation' },
+      { label: 'Manufacturing Process', value: 'Sorting and grading for furnace charging' },
     ],
     applications: [
-      'Controlled alloy charge preparation',
+      'Alloy charge preparation',
       'Foundry raw material feedstock',
       'Industrial metallurgical processing',
     ],
     displayOrder: 1,
     featured: true,
     published: true,
-    updatedAt: '2026-12-29T00:00:00.000Z',
+    updatedAt: '2026-12-31T00:00:00.000Z',
+    verificationNote: 'Technical specification values pending company approval. Image is illustrative.',
   },
   {
     id: 'crc-high-mn',
@@ -55,22 +59,25 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription:
       'High-manganese industrial charge material suited for melting and alloying workflows.',
     description:
-      'CRC High Mn is prepared for industrial melting and alloying workflows requiring elevated manganese contribution. Configurable specifications and commercial details can be updated through the admin panel.',
-    images: ['/images/industry-machinery.jpg'],
+      'CRC High Mn is prepared for industrial melting and alloying workflows where elevated manganese contribution is required. Detailed chemical composition, sizing, weight tolerances, and commercial terms are available on quotation and pending final approval.',
+    images: ['/images/industry-machinery-640.webp'],
     specifications: [
-      { label: 'Product Name', value: 'CRC High Mn' },
+      { label: 'Material / Grade', value: 'CRC High Mn (chemical limits pending approval)' },
       { label: 'Category', value: 'CRC Grades' },
-      { label: 'Availability', value: 'Configurable via Admin' },
+      { label: 'Dimensions / Form', value: 'Pending confirmation' },
+      { label: 'Unit / Batch Weight', value: 'Pending confirmation' },
+      { label: 'Manufacturing Process', value: 'Sorting and grading for furnace charging' },
     ],
     applications: [
-      'Industrial alloy formulation',
+      'Alloy formulation',
       'Foundry alloying operations',
-      'Heavy-duty engineering feedstock',
+      'Industrial engineering feedstock',
     ],
     displayOrder: 2,
     featured: true,
     published: true,
-    updatedAt: '2026-12-29T00:00:00.000Z',
+    updatedAt: '2026-12-31T00:00:00.000Z',
+    verificationNote: 'Technical specification values pending company approval. Image is illustrative.',
   },
   {
     id: 'copper-99',
@@ -78,24 +85,27 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Copper 99%',
     category: 'Copper Grades',
     shortDescription:
-      'High-purity 99% copper grade for electrical, thermal, and non-ferrous casting applications.',
+      '99% copper grade for electrical, thermal, and non-ferrous casting applications.',
     description:
-      'Copper 99% is a high-purity copper grade suited for electrical, thermal, and non-ferrous metal casting applications. Configurable specifications and commercial details can be updated through the admin panel.',
-    images: ['/images/casting-copper.jpg'],
+      'Copper 99% is a high-purity copper grade intended for electrical, thermal, and non-ferrous metal casting applications. Assay certificates, form factors, and delivery quantities are confirmed on quotation.',
+    images: ['/images/casting-copper-640.webp'],
     specifications: [
-      { label: 'Product Name', value: 'Copper 99%' },
+      { label: 'Material / Grade', value: 'Copper 99% (assay pending approval)' },
       { label: 'Category', value: 'Copper Grades' },
-      { label: 'Availability', value: 'Configurable via Admin' },
+      { label: 'Dimensions / Form', value: 'Pending confirmation' },
+      { label: 'Unit / Batch Weight', value: 'Pending confirmation' },
+      { label: 'Manufacturing Process', value: 'Non-ferrous melting and casting supply' },
     ],
     applications: [
-      'Electrical & switchgear components',
-      'Thermal management & heat transfer parts',
-      'Precision copper alloy casting',
+      'Electrical and switchgear components',
+      'Thermal transfer parts',
+      'Non-ferrous copper alloy casting',
     ],
     displayOrder: 3,
     featured: true,
     published: true,
-    updatedAt: '2026-12-29T00:00:00.000Z',
+    updatedAt: '2026-12-31T00:00:00.000Z',
+    verificationNote: 'Technical specification values pending company approval. Image is illustrative.',
   },
   {
     id: 'copper-92',
@@ -103,24 +113,55 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Copper 92%',
     category: 'Copper Grades',
     shortDescription:
-      '92% copper grade offering balanced conductivity and alloy blending versatility.',
+      '92% copper grade for non-ferrous casting, alloy blending, and mechanical hardware.',
     description:
-      'Copper 92% is suited for general industrial non-ferrous casting, alloy blending, and mechanical hardware applications. Configurable specifications and commercial details can be updated through the admin panel.',
-    images: ['/images/casting-copper.jpg'],
+      'Copper 92% is intended for general industrial non-ferrous casting, alloy blending, and mechanical hardware applications. Exact impurity limits, dimensions, and delivery schedules are confirmed on quotation.',
+    images: ['/images/casting-copper-640.webp'],
     specifications: [
-      { label: 'Product Name', value: 'Copper 92%' },
+      { label: 'Material / Grade', value: 'Copper 92% (assay pending approval)' },
       { label: 'Category', value: 'Copper Grades' },
-      { label: 'Availability', value: 'Configurable via Admin' },
+      { label: 'Dimensions / Form', value: 'Pending confirmation' },
+      { label: 'Unit / Batch Weight', value: 'Pending confirmation' },
+      { label: 'Manufacturing Process', value: 'Non-ferrous alloy blending and casting supply' },
     ],
     applications: [
-      'Industrial fittings & valve components',
+      'Industrial fittings and valve components',
       'Non-ferrous alloy blending',
       'General engineering castings',
     ],
     displayOrder: 4,
     featured: true,
     published: true,
-    updatedAt: '2026-12-29T00:00:00.000Z',
+    updatedAt: '2026-12-31T00:00:00.000Z',
+    verificationNote: 'Technical specification values pending company approval. Image is illustrative.',
+  },
+  {
+    id: 'fish-cutting',
+    slug: 'fish-cutting',
+    name: 'Fish Cutting',
+    category: 'Processed Cutting Grades',
+    shortDescription:
+      'Processed metal cutting grade prepared for furnace charging and batch melting.',
+    description:
+      'Fish Cutting refers to processed metal material cut for convenient furnace charging and batch handling. Exact base metal, sizing, and availability are pending company confirmation before technical publication.',
+    images: ['/images/casting-zinc-640.webp'],
+    specifications: [
+      { label: 'Material / Grade', value: 'Fish Cutting (base metal pending confirmation)' },
+      { label: 'Category', value: 'Processed Cutting Grades' },
+      { label: 'Dimensions / Form', value: 'Pending confirmation' },
+      { label: 'Unit / Batch Weight', value: 'Pending confirmation' },
+      { label: 'Manufacturing Process', value: 'Cutting and sorting for furnace charging' },
+    ],
+    applications: [
+      'Induction and crucible furnace charging',
+      'Batch alloy preparation',
+      'Foundry melting operations',
+    ],
+    displayOrder: 5,
+    featured: false,
+    published: true,
+    updatedAt: '2026-12-31T00:00:00.000Z',
+    verificationNote: 'Retained from existing catalog data; technical meaning and base metal pending confirmation.',
   },
 ];
 

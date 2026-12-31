@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
 const origin = 'https://arkomultimet.com';
-const defaultImage = `${origin}/images/bg-factory-hero.jpg`;
+const defaultImage = `${origin}/images/og.jpg`;
 
 const pages = {
   '/': {

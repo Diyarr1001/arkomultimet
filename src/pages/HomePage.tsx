@@ -11,7 +11,6 @@ import {
   AlloyGlyph,
   CaliperGlyph,
   CheckFlowGlyph,
-  Embers,
   Marquee,
   MeltGlyph,
 } from '../components/Visuals';
@@ -97,7 +96,6 @@ export const HomePage: React.FC = () => {
       {/* 1. CINEMATIC HERO */}
       <section className="relative w-full min-h-screen flex flex-col justify-end overflow-hidden">
         <CinematicHeroBackground />
-        <Embers count={30} />
 
         <div className="relative z-10 w-full edge-container pt-32 pb-16 sm:pb-20 lg:pb-24">
           <div className="max-w-5xl space-y-6">
@@ -135,10 +133,10 @@ export const HomePage: React.FC = () => {
 
             <motion.div {...rise(0.9)} className="pt-2 flex flex-wrap items-center gap-4">
               <Link
-                to="/products"
+                to="/manufacturing"
                 className="ui-button ui-button-primary inline-flex items-center gap-3 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] px-8 py-4"
               >
-                <span>Explore Our Products</span>
+                <span>Explore Capabilities</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
@@ -146,7 +144,7 @@ export const HomePage: React.FC = () => {
                 className="ui-button ui-button-secondary inline-flex items-center gap-3 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] px-8 py-4"
               >
                 <Mail className="w-4 h-4" />
-                <span>Contact Our Team</span>
+                <span>Request a Quotation</span>
               </Link>
             </motion.div>
           </div>

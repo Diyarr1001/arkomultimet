@@ -17,18 +17,18 @@ export const COMPANY_INFO = {
   },
   contactPlaceholders: {
     email: 'info@arkomultimet.com',
-    emailNote: 'Official corporate email (configurable placeholder)',
+    emailNote: 'Pending company approval — replace before public launch',
     phone: '+91 (0231) 000-0000',
-    phoneNote: 'Official telephone (configurable placeholder)',
+    phoneNote: 'Pending company approval — replace before public launch',
   },
 } as const;
 
 export const NAV_ITEMS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  { label: 'Products', path: '/products' },
+  { label: 'Capabilities', path: '/manufacturing' },
+  { label: 'Products & Alloys', path: '/products' },
   { label: 'Industries', path: '/industries' },
-  { label: 'Manufacturing', path: '/manufacturing' },
   { label: 'Quality', path: '/quality' },
   { label: 'Infrastructure', path: '/infrastructure' },
   { label: 'Contact', path: '/contact' },
