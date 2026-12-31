@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ArrowRight, Mail } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 import { SectionBackdrop } from './SectionBackdrop';

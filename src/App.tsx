@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router';
 import { AnimatePresence } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -62,7 +62,7 @@ const AppRoutes: React.FC = () => {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <div className="min-h-screen w-full flex flex-col bg-[#0B090C] text-white">
         <Navbar />
@@ -71,7 +71,7 @@ export function App() {
         </div>
         <Footer />
       </div>
-    </BrowserRouter>
+    </>
   );
 }
 

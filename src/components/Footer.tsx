@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { MapPin, Mail, Phone, ArrowUpRight } from 'lucide-react';
 import { ArkoLogo } from './ArkoLogo';
 import { COMPANY_INFO } from '../data/company';

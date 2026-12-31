@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';

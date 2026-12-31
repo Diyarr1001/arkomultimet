@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import { MapPin, Mail, Phone, Send, CheckCircle2, Building2 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal } from '../components/MotionPrimitives';

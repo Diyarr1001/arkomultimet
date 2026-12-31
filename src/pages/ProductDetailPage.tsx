@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PageWrapper, Reveal } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
