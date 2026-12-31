@@ -117,16 +117,11 @@ export const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children 
       transition={{ duration: prefersReduced ? 0 : 0.35 }}
       className="relative min-h-screen w-full bg-transparent"
     >
-      {/* Continuous subtle industrial background flowing behind all sections */}
+      {/* Continuous subtle industrial background behind all sections */}
       <div
         className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#090A0C]"
         aria-hidden="true"
       >
-        <img
-          src="/images/bg-factory-hero.jpg"
-          alt=""
-          className="w-full h-full object-cover object-center opacity-35 industrial-amber-grade"
-        />
         <div className="absolute inset-0 bg-gradient-to-b from-[#090A0C]/65 via-[#090A0C]/45 to-[#090A0C]/75" />
       </div>
       <div className="relative z-10">{children}</div>
