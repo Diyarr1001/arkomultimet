@@ -33,9 +33,9 @@ export const ManufacturingPage: React.FC = () => {
       />
 
       {/* Process Reference Note */}
-      <section className="section-molten w-full">
+      <section className="section-charcoal w-full">
         <div className="edge-container py-5 flex items-start sm:items-center gap-3">
-          <Info className="w-5 h-5 shrink-0 mt-0.5 sm:mt-0" />
+          <Info className="w-5 h-5 shrink-0 mt-0.5 sm:mt-0 text-[#ff7626]" />
           <p className="text-xs sm:text-sm font-semibold">
             The 8-stage workflow below outlines standard non-ferrous metal casting methodology and
             process discipline.

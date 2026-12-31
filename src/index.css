@@ -133,26 +133,19 @@
   color: #17161a;
 }
 
-.section-molten {
-  background: linear-gradient(110deg, #ff5d0a, #ff8a2a 60%, #ffb04f);
-  color: #160b04;
+/* Orange is the accent (about 10% of any page): buttons, labels and thin rules only */
+.section-charcoal {
+  background: #1c1d22;
+  color: #fff;
+  border-top: 4px solid #ff7626;
 }
-
-.section-molten .ui-button-primary { background: #160b04; color: #fff; }
-.section-molten .ui-button-primary::before { background: #fff; }
-.section-molten .ui-button-primary:hover { color: #160b04; }
-.section-molten .ui-button-secondary {
-  background: transparent;
-  box-shadow: inset 0 0 0 2px #160b04;
-  color: #160b04;
-}
-.section-molten .ui-button-secondary::before { background: #160b04; }
-.section-molten .ui-button-secondary:hover { color: #fff; }
 
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 2px #ff7626;
+  -webkit-text-stroke: 2px #8e939b;
 }
+
+.outline-text-accent { -webkit-text-stroke-color: #ff7626; }
 
 /* Ambient motion */
 .ember {
@@ -176,8 +169,8 @@
   position: relative;
   z-index: 1;
   overflow: hidden;
-  background: #ff7626;
-  color: #160b04;
+  background: #1c1d22;
+  color: #fff;
 }
 
 .marquee-track {
@@ -212,7 +205,7 @@
   content: "";
   width: 10px;
   height: 10px;
-  background: #160b04;
+  background: #ff7626;
   rotate: 45deg;
 }
 
@@ -309,7 +302,7 @@
 .cap:hover { translate: 0 -6px; }
 
 .cap-melt {
-  background: radial-gradient(circle at 75% 0, rgba(255, 106, 19, 0.5), transparent 65%), #1d120d;
+  background: radial-gradient(circle at 75% 0, rgba(255, 106, 19, 0.18), transparent 65%), #17181c;
   border-radius: 2.5rem 2.5rem 2.5rem 0;
 }
 
@@ -432,9 +425,8 @@
   padding: 0.6rem 1.1rem;
   font-size: 0.75rem;
   font-weight: 600;
-  background: #ff7626;
-  color: #160b04;
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  background: rgba(127, 127, 127, 0.18);
+  border-left: 4px solid #ff7626;
 }
 
 /* Underline-style form fields */

@@ -77,7 +77,7 @@ export const CareersPage: React.FC = () => {
             ].map((item) => (
               <StaggerItem key={item.title}>
                 <div className="commit-row flex items-center gap-7 py-9 md:px-5">
-                  <span className="grid place-items-center w-16 h-16 shrink-0 rotate-45 bg-[#ff7626] text-[#160b04]">
+                  <span className="grid place-items-center w-16 h-16 shrink-0 rotate-45 bg-[#17161a] text-[#ff7626]">
                     <item.icon className="w-7 h-7 -rotate-45" />
                   </span>
                   <div className="space-y-2">

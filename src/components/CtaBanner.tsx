@@ -23,7 +23,7 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
   secondaryTo = '/products',
 }) => {
   return (
-    <section className="section-molten relative w-full overflow-hidden">
+    <section className="section-charcoal relative w-full overflow-hidden">
       <div className="edge-container py-16 lg:py-24">
         <Reveal>
           <div className="flex flex-col items-start gap-10">

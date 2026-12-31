@@ -68,8 +68,8 @@ export const AboutPage: React.FC = () => {
       {/* Vision, Mission & Philosophy */}
       <section className="w-full">
         <StaggerGroup className="grid grid-cols-1 lg:grid-cols-12">
-          <StaggerItem className="section-molten lg:col-span-7 p-8 sm:p-14 space-y-5">
-            <Target className="w-14 h-14" />
+          <StaggerItem className="section-charcoal lg:col-span-7 p-8 sm:p-14 space-y-5">
+            <Target className="w-14 h-14 text-[#ff7626]" />
             <h3 className="font-display text-4xl sm:text-5xl font-extrabold uppercase">Our Vision</h3>
             <p className="text-lg sm:text-2xl font-medium leading-relaxed">
               To establish a trusted, engineering-driven non-ferrous metal casting enterprise
@@ -185,7 +185,7 @@ export const AboutPage: React.FC = () => {
               <Reveal key={director} delay={index * 0.12}>
                 <div className="name-plate">
                   <span
-                    className="grid place-items-center w-20 h-20 shrink-0 rounded-full bg-[#ff7626] text-[#160b04] font-display text-3xl font-extrabold"
+                    className="grid place-items-center w-20 h-20 shrink-0 rounded-full bg-white text-[#17161a] font-display text-3xl font-extrabold"
                     aria-hidden="true"
                   >
                     {director

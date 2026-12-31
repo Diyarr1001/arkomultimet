@@ -113,7 +113,7 @@ export const HomePage: React.FC = () => {
                 <React.Fragment key={line}>
                   <span className="block overflow-hidden pt-1">
                     <motion.span
-                      className={`block ${line === 'CASTING' ? 'outline-text' : ''}`}
+                      className={`block ${line === 'CASTING' ? 'outline-text outline-text-accent' : ''}`}
                       initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: '105%' }}
                       animate={{ opacity: 1, y: '0%' }}
                       transition={{ duration: 0.9, delay: 0.15 + i * 0.14, ease: [0.16, 1, 0.3, 1] }}
