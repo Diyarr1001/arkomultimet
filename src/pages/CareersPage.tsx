@@ -41,18 +41,18 @@ export const CareersPage: React.FC = () => {
       />
 
       {/* Culture & Development */}
-      <section className="w-full bg-transparent border-b border-white/10">
+      <section className="section-paper w-full">
         <div className="edge-container py-16 lg:py-24 space-y-12">
           <Reveal className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#a83f00]">
               Working at ARKO
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-              ENGINEERING &amp; MANUFACTURING <span className="text-[#F36B21]">CULTURE</span>
+            <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase">
+              ENGINEERING &amp; MANUFACTURING <span className="text-[#c94d00]">CULTURE</span>
             </h2>
           </Reveal>
 
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerGroup className="grid grid-cols-1 lg:grid-cols-2 gap-x-12">
             {[
               {
                 icon: Wrench,
@@ -75,15 +75,16 @@ export const CareersPage: React.FC = () => {
                 desc: 'Opportunity to grow alongside a focused industrial enterprise in Five Star MIDC, Kagal.',
               },
             ].map((item) => (
-              <StaggerItem
-                key={item.title}
-                className="rule-card p-7 space-y-4"
-              >
-                <item.icon className="w-6 h-6 text-[#F36B21]" />
-                <h3 className="font-display text-xl font-bold uppercase text-white">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#B7B7B7] leading-relaxed">{item.desc}</p>
+              <StaggerItem key={item.title}>
+                <div className="commit-row flex items-center gap-7 py-9 md:px-5">
+                  <span className="grid place-items-center w-16 h-16 shrink-0 rotate-45 bg-[#ff7626] text-[#160b04]">
+                    <item.icon className="w-7 h-7 -rotate-45" />
+                  </span>
+                  <div className="space-y-2">
+                    <h3 className="font-display text-3xl font-extrabold uppercase">{item.title}</h3>
+                    <p className="text-sm leading-relaxed opacity-80">{item.desc}</p>
+                  </div>
+                </div>
               </StaggerItem>
             ))}
           </StaggerGroup>
@@ -109,7 +110,7 @@ export const CareersPage: React.FC = () => {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-7 bg-[#0B090C] border border-white/10 p-7 sm:p-10">
+          <div className="form-line lg:col-span-7 bg-[#191a1f] border-t-8 border-[#ff7626] rounded-b-[3rem] p-7 sm:p-10">
             {submitted ? (
               <div className="space-y-4 py-4">
                 <div className="flex items-center gap-3 text-[#F36B21]">
@@ -170,7 +171,7 @@ export const CareersPage: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2.5 bg-[#F36B21] hover:bg-[#FF7E38] text-white text-xs font-semibold uppercase tracking-[0.14em] px-7 py-3.5 transition-colors"
+                  className="ui-button ui-button-primary inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] px-8 py-4"
                 >
                   <span>Submit Career Enquiry</span>
                   <Send className="w-4 h-4" />

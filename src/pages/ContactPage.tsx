@@ -63,7 +63,7 @@ export const ContactPage: React.FC = () => {
           {/* Contact Form */}
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="bg-[#171419] border border-white/10 p-7 sm:p-10 space-y-8">
+              <div className="form-line bg-[#191a1f] border-t-8 border-[#ff7626] rounded-b-[3rem] p-7 sm:p-10 space-y-8">
                 <div className="space-y-2">
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
                     Enquiry Form
@@ -230,7 +230,7 @@ export const ContactPage: React.FC = () => {
 
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2.5 bg-[#F36B21] hover:bg-[#FF7E38] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-8 py-4 transition-colors"
+                      className="ui-button ui-button-primary inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] px-9 py-4"
                     >
                       <span>Submit Enquiry</span>
                       <Send className="w-4 h-4" />
@@ -244,19 +244,19 @@ export const ContactPage: React.FC = () => {
           {/* Address & Map Column */}
           <div className="lg:col-span-5 space-y-6">
             <Reveal delay={0.1}>
-              <div className="bg-[#171419] border border-white/10 p-8 space-y-6">
+              <div className="section-paper rounded-tr-[5rem] p-8 space-y-6">
                 <div className="flex items-center gap-3">
-                  <Building2 className="w-5 h-5 text-[#F36B21]" />
-                  <h3 className="font-display text-2xl font-bold uppercase text-white">
+                  <Building2 className="w-6 h-6 text-[#c94d00]" />
+                  <h3 className="font-display text-2xl font-extrabold uppercase">
                     {COMPANY_INFO.name}
                   </h3>
                 </div>
 
-                <div className="space-y-5 text-sm text-[#B7B7B7]">
+                <div className="space-y-5 text-sm text-[#47444c]">
                   <div className="flex items-start gap-3.5">
-                    <MapPin className="w-5 h-5 text-[#F36B21] shrink-0 mt-0.5" />
+                    <MapPin className="w-5 h-5 text-[#c94d00] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-white mb-1">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#17161a] mb-1">
                         Registered Address
                       </p>
                       <address className="not-italic leading-relaxed">
@@ -270,26 +270,26 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Mail className="w-5 h-5 text-[#F36B21] shrink-0 mt-0.5" />
+                    <Mail className="w-5 h-5 text-[#c94d00] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-white mb-1">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#17161a] mb-1">
                         Official Email
                       </p>
-                      <p className="text-white">{COMPANY_INFO.contactPlaceholders.email}</p>
-                      <p className="text-[11px] text-[#7A7D82]">
+                      <p className="text-[#17161a]">{COMPANY_INFO.contactPlaceholders.email}</p>
+                      <p className="text-[11px] text-[#5d5a63]">
                         {COMPANY_INFO.contactPlaceholders.emailNote}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Phone className="w-5 h-5 text-[#F36B21] shrink-0 mt-0.5" />
+                    <Phone className="w-5 h-5 text-[#c94d00] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-white mb-1">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#17161a] mb-1">
                         Telephone
                       </p>
-                      <p className="text-white">{COMPANY_INFO.contactPlaceholders.phone}</p>
-                      <p className="text-[11px] text-[#7A7D82]">
+                      <p className="text-[#17161a]">{COMPANY_INFO.contactPlaceholders.phone}</p>
+                      <p className="text-[11px] text-[#5d5a63]">
                         {COMPANY_INFO.contactPlaceholders.phoneNote}
                       </p>
                     </div>

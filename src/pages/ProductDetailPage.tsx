@@ -142,7 +142,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="pt-2 flex flex-wrap gap-4">
                 <Link
                   to={`/contact?product=${encodeURIComponent(product.name)}`}
-                  className="inline-flex items-center gap-2.5 bg-[#F36B16] hover:bg-[#FF8A24] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-colors"
+                  className="ui-button ui-button-primary inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] px-8 py-4"
                 >
                   <span>Enquire Now</span>
                   <ArrowRight className="w-4 h-4" />

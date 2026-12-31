@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
-import { PageWrapper, Reveal } from '../components/MotionPrimitives';
+import { ClipReveal, PageWrapper, Reveal } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
 import { INDUSTRIES_LIST } from '../data/content';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -24,82 +25,71 @@ export const IndustriesPage: React.FC = () => {
         imageAlt="Industrial machinery and non-ferrous cast components"
       />
 
-      <section className="w-full bg-transparent">
-        {INDUSTRIES_LIST.map((ind, idx) => {
-          const isEven = idx % 2 === 0;
-          return (
-            <div
-              key={ind.id}
-              className={`border-b border-white/10 ${isEven ? 'bg-[rgba(18,16,19,0.76)] backdrop-blur-sm' : 'bg-[rgba(18,16,19,0.76)] backdrop-blur-sm'}`}
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div
-                  className={`media-frame lg:col-span-5 relative min-h-[300px] lg:min-h-[420px] overflow-hidden ${
-                    isEven ? 'lg:order-1' : 'lg:order-2'
-                  }`}
-                >
+      {INDUSTRIES_LIST.map((ind, idx) => {
+        const isDark = idx % 2 === 0;
+        return (
+          <section key={ind.id} className={`w-full ${isDark ? '' : 'section-paper'}`}>
+            <div className="edge-container py-14 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <ClipReveal className={`lg:col-span-5 ${isDark ? '' : 'lg:order-2'}`}>
+                <div className={`media-frame ${isDark ? 'rounded-tr-[7rem]' : 'rounded-tl-[7rem]'}`}>
                   <img
                     src={ind.image}
                     alt={ind.name}
                     loading="lazy"
-                    className="w-full h-full object-cover opacity-80"
+                    className="w-full h-[320px] lg:h-[440px] object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B090C]/80 via-transparent to-transparent" />
+                </div>
+              </ClipReveal>
+
+              <div
+                className={`lg:col-span-7 space-y-6 ${isDark ? 'text-white' : 'lg:order-1 text-[#17161a]'}`}
+              >
+                <Reveal direction={isDark ? 'right' : 'left'}>
+                  <span className="block font-display text-8xl lg:text-9xl font-extrabold leading-[0.85] outline-text">
+                    0{idx + 1}
+                  </span>
+                  <h2 className="mt-3 font-display text-4xl sm:text-6xl font-extrabold uppercase">
+                    {ind.name}
+                  </h2>
+                </Reveal>
+
+                <Reveal delay={0.08}>
+                  <p className="text-base sm:text-lg leading-relaxed max-w-2xl opacity-80">
+                    {ind.description}
+                  </p>
+                </Reveal>
+
+                <div className="space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.16em]">
+                    Representative Component Domains
+                  </h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {ind.applications.map((app, i) => (
+                      <motion.li
+                        key={app}
+                        initial={{ opacity: 0, scale: 0.6 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 18, delay: i * 0.12 }}
+                        className="chip"
+                      >
+                        {app}
+                      </motion.li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div
-                  className={`lg:col-span-7 edge-container py-14 lg:py-20 flex flex-col justify-center space-y-6 ${
-                    isEven ? 'lg:order-2' : 'lg:order-1'
-                  }`}
-                >
-                  <Reveal>
-                    <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#F36B21]">
-                      Sector 0{idx + 1}
-                    </span>
-                    <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold uppercase text-white">
-                      {ind.name}
-                    </h2>
-                  </Reveal>
-
-                  <Reveal delay={0.08}>
-                    <p className="text-[#B7B7B7] text-base leading-relaxed max-w-2xl">
-                      {ind.description}
-                    </p>
-                  </Reveal>
-
-                  <Reveal delay={0.14}>
-                    <div className="space-y-2.5">
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
-                        Representative Component Domains
-                      </h3>
-                      <div className="flex flex-wrap gap-2.5">
-                        {ind.applications.map((app) => (
-                          <span
-                            key={app}
-                            className="text-xs bg-[#1A1B1D] border border-white/15 px-3.5 py-2 text-[#B7B7B7]"
-                          >
-                            {app}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Reveal>
-
-                  <div className="pt-2">
-                    <Link
-                      to={`/contact?subject=${encodeURIComponent(ind.name)}`}
-                      className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F36B21] hover:text-white transition-colors"
-                    >
-                      <span>Discuss Sector Requirements</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
+                <Link to={`/contact?subject=${encodeURIComponent(ind.name)}`} className="ui-link">
+                  <span>Discuss Sector Requirements</span>
+                  <i>
+                    <ArrowRight className="w-4 h-4" />
+                  </i>
+                </Link>
               </div>
             </div>
-          );
-        })}
-      </section>
+          </section>
+        );
+      })}
 
       <CtaBanner />
     </PageWrapper>

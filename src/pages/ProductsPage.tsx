@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
-import { PageWrapper, Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
+import { PageWrapper, Reveal, StaggerGroup } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
+import { ProductCard } from '../components/ProductCard';
 import { Product, getPublishedProducts } from '../data/productStore';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -50,50 +49,7 @@ export const ProductsPage: React.FC = () => {
 
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((product) => (
-              <StaggerItem
-                key={product.id}
-                className="editorial-card flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="relative h-52 overflow-hidden bg-[#0B090C]">
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <span className="absolute top-3 left-3 text-[10px] font-mono-tech uppercase tracking-wider bg-[#0B090C]/85 border border-white/15 px-2.5 py-1 text-[#F36B16]">
-                      {product.category}
-                    </span>
-                  </div>
-
-                  <div className="p-6 space-y-3">
-                    <h3 className="font-display text-2xl font-bold uppercase text-white group-hover:text-[#F36B16] transition-colors">
-                      {product.name}
-                    </h3>
-                    <p className="text-sm text-[#B7B7B7] leading-relaxed line-clamp-3">
-                      {product.shortDescription}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2 flex items-center gap-3">
-                  <Link
-                    to={`/products/${product.slug}`}
-                    className="ui-button ui-button-secondary group/btn flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5"
-                  >
-                    <span>View Details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </Link>
-                  <Link
-                    to={`/contact?product=${encodeURIComponent(product.name)}`}
-                    className="ui-button ui-button-primary flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>Enquire Now</span>
-                  </Link>
-                </div>
-              </StaggerItem>
+              <ProductCard key={product.id} product={product} />
             ))}
           </StaggerGroup>
         </div>

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { Menu, X, ArrowUpRight, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArkoLogo } from './ArkoLogo';
+import { ScrollProgress } from './Visuals';
 import { NAV_ITEMS } from '../data/company';
 
 export const Navbar: React.FC = () => {
@@ -101,6 +102,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Responsive Mobile & Tablet Navigation Drawer */}
+      <ScrollProgress />
       <AnimatePresence>
         {mobileOpen && (
           <motion.div

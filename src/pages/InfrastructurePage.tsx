@@ -66,13 +66,14 @@ export const InfrastructurePage: React.FC = () => {
 
           <div className="lg:col-span-6">
             <Reveal direction="right">
-              <div className="media-frame bg-[rgba(18,16,19,0.76)]">
+              <div className="media-frame rounded-tl-[6rem]">
                 <img
                   src="/images/hero-foundry.jpg"
                   alt="Illustrative molten metal casting bay"
                   loading="lazy"
                   className="w-full h-[340px] sm:h-[400px] object-cover"
                 />
+                <span className="molten-rule" aria-hidden="true" />
               </div>
             </Reveal>
           </div>
@@ -113,16 +114,22 @@ export const InfrastructurePage: React.FC = () => {
                 title: 'Material Handling & Dispatch',
                 desc: 'Structured raw ingot storage, segregated alloy handling, and protected finished-goods staging.',
               },
-            ].map((zone) => (
-              <StaggerItem
-                key={zone.title}
-                className="tech-card p-7 space-y-4"
-              >
-                <zone.icon className="w-6 h-6 text-[#F36B21]" />
-                <h3 className="font-display text-xl font-bold uppercase text-white">
-                  {zone.title}
-                </h3>
-                <p className="text-sm text-[#B7B7B7] leading-relaxed">{zone.desc}</p>
+            ].map((zone, i) => (
+              <StaggerItem key={zone.title}>
+                <div className="cap cap-blueprint text-white">
+                  <div className="flex items-center justify-between">
+                    <span className="grid place-items-center w-16 h-16 rounded-full border-2 border-dashed border-[#9cc7ff] text-[#9cc7ff]">
+                      <zone.icon className="w-7 h-7" />
+                    </span>
+                    <span className="font-display text-6xl font-extrabold text-[#9cc7ff]/40">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <div className="space-y-3">
+                    <h3 className="font-display text-2xl font-extrabold uppercase">{zone.title}</h3>
+                    <p className="text-sm text-[#d5e4f7] leading-relaxed">{zone.desc}</p>
+                  </div>
+                </div>
               </StaggerItem>
             ))}
           </StaggerGroup>

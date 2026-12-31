@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Mail } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
-import { SectionBackdrop } from './SectionBackdrop';
 
 interface CtaBannerProps {
   eyebrow?: string;
@@ -24,24 +23,16 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
   secondaryTo = '/products',
 }) => {
   return (
-    <section className="relative w-full bg-transparent border-t border-white/10 overflow-hidden">
-      <SectionBackdrop variant="factory" />
-      <div className="absolute inset-0 industrial-grid-bg opacity-35 pointer-events-none" />
-
-      <div className="relative z-10 edge-container py-16 lg:py-24">
+    <section className="section-molten relative w-full overflow-hidden">
+      <div className="edge-container py-16 lg:py-24">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-            <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-3">
-                <span className="h-[2px] w-7 bg-[#F36B21]" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
-                  {eyebrow}
-                </span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight leading-[1.02] text-white">
+          <div className="flex flex-col items-start gap-10">
+            <div className="max-w-5xl space-y-4">
+              <p className="text-xs font-bold uppercase tracking-[0.24em]">{eyebrow}</p>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl font-extrabold uppercase leading-[0.95]">
                 {title}
               </h2>
-              <p className="text-[#B7B7B7] text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg font-medium leading-relaxed max-w-2xl">
                 {description}
               </p>
             </div>
@@ -49,17 +40,17 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
                 to={primaryTo}
-                className="ui-button ui-button-primary group inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4"
+                className="ui-button ui-button-primary inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] px-8 py-4"
               >
                 <Mail className="w-4 h-4" />
                 <span>{primaryLabel}</span>
               </Link>
               <Link
                 to={secondaryTo}
-                className="ui-button ui-button-secondary group inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4"
+                className="ui-button ui-button-secondary inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] px-8 py-4"
               >
                 <span>{secondaryLabel}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

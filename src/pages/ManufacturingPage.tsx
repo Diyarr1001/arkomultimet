@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
 import { Info } from 'lucide-react';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
@@ -8,12 +8,18 @@ import { MANUFACTURING_WORKFLOW } from '../data/content';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ManufacturingPage: React.FC = () => {
-  const prefersReduced = useReducedMotion();
   useDocumentTitle(
     'Manufacturing Process | ARKO Multimet Private Limited',
     'Overview of the non-ferrous metal casting workflow from material selection and melting to solidification, finishing, and inspection.'
   );
+  const prefersReduced = useReducedMotion();
   const [activeStep, setActiveStep] = useState(0);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 70%', 'end 70%'],
+  });
+  const active = MANUFACTURING_WORKFLOW[activeStep];
 
   return (
     <PageWrapper>
@@ -27,10 +33,10 @@ export const ManufacturingPage: React.FC = () => {
       />
 
       {/* Process Reference Note */}
-      <section className="w-full bg-transparent border-b border-white/10">
+      <section className="section-molten w-full">
         <div className="edge-container py-5 flex items-start sm:items-center gap-3">
-          <Info className="w-5 h-5 text-[#F36B21] shrink-0 mt-0.5 sm:mt-0" />
-          <p className="text-xs sm:text-sm text-[#B7B7B7]">
+          <Info className="w-5 h-5 shrink-0 mt-0.5 sm:mt-0" />
+          <p className="text-xs sm:text-sm font-semibold">
             The 8-stage workflow below outlines standard non-ferrous metal casting methodology and
             process discipline.
           </p>
@@ -38,87 +44,55 @@ export const ManufacturingPage: React.FC = () => {
       </section>
 
       {/* Interactive Stage Selector */}
-      <section className="w-full bg-transparent border-b border-white/10">
-        <div className="edge-container py-16 lg:py-24 space-y-12">
+      <section className="section-paper w-full">
+        <div className="edge-container py-16 lg:py-28 space-y-10">
           <Reveal className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#a83f00]">
               Interactive Process Explorer
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-              EIGHT STAGES OF <span className="text-[#F36B21]">CASTING PRECISION</span>
+            </p>
+            <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase">
+              EIGHT STAGES OF <span className="text-[#c94d00]">CASTING PRECISION</span>
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Step List */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-              {MANUFACTURING_WORKFLOW.map((item, index) => {
-                const isActive = activeStep === index;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    onClick={() => setActiveStep(index)}
-                    className={`w-full text-left px-5 py-4 border transition-all flex items-center justify-between gap-4 ${
-                      isActive
-                        ? 'bg-[#1A1B1D] border-[#F36B21] text-white'
-                        : 'bg-[#171419] border-white/10 text-[#B7B7B7] hover:border-white/30 hover:text-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-4">
-                      <span
-                        className={`font-mono-tech text-sm font-bold ${
-                          isActive ? 'text-[#F36B21]' : 'text-[#7A7D82]'
-                        }`}
-                      >
-                        {item.step}
-                      </span>
-                      <span className="font-display text-xl uppercase tracking-wide font-semibold">
-                        {item.title}
-                      </span>
-                    </div>
-                    <span
-                      className={`h-2 w-2 rounded-full ${
-                        isActive ? 'bg-[#F36B21]' : 'bg-white/15'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
+          <div className="grid grid-cols-4 lg:grid-cols-8 gap-1.5">
+            {MANUFACTURING_WORKFLOW.map((item, index) => (
+              <button
+                key={item.step}
+                type="button"
+                onClick={() => setActiveStep(index)}
+                aria-pressed={activeStep === index}
+                className={`flex flex-col items-start gap-1 border-t-8 px-3 py-3 text-left transition-colors ${
+                  index <= activeStep ? 'border-[#ff7626]' : 'border-[#17161a]/15'
+                } ${activeStep === index ? 'bg-[#17161a] text-white' : 'hover:bg-white'}`}
+              >
+                <span className="font-mono-tech text-xs font-bold">{item.step}</span>
+                <span className="font-display text-base sm:text-lg font-bold uppercase leading-tight">
+                  {item.title}
+                </span>
+              </button>
+            ))}
+          </div>
 
-            {/* Active Stage Detail Card */}
-            <motion.div
-              key={activeStep}
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="tech-card lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-8"
-            >
-              <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                  <span className="font-mono-tech text-4xl sm:text-5xl font-bold text-[#F36B21]">
-                    STAGE {MANUFACTURING_WORKFLOW[activeStep].step}
-                  </span>
-                  <span className="text-xs font-mono-tech uppercase tracking-[0.18em] text-[#7A7D82]">
-                    {activeStep + 1} / {MANUFACTURING_WORKFLOW.length}
-                  </span>
-                </div>
-
-                <div className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F36B21]">
-                    {MANUFACTURING_WORKFLOW[activeStep].summary}
-                  </p>
-                  <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase text-white">
-                    {MANUFACTURING_WORKFLOW[activeStep].title}
-                  </h3>
-                  <p className="text-base sm:text-lg text-[#B7B7B7] leading-relaxed pt-2">
-                    {MANUFACTURING_WORKFLOW[activeStep].detail}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between">
+          <motion.div
+            key={activeStep}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#17161a] text-white p-8 sm:p-12 rounded-br-[6rem]"
+          >
+            <span className="lg:col-span-4 font-display text-[9rem] sm:text-[13rem] font-extrabold leading-[0.8] outline-text">
+              {active.step}
+            </span>
+            <div className="lg:col-span-8 space-y-4">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff8a2a]">
+                {active.summary}
+              </p>
+              <h3 className="font-display text-4xl sm:text-6xl font-extrabold uppercase">
+                {active.title}
+              </h3>
+              <p className="text-base sm:text-lg text-[#C2C5C9] leading-relaxed">{active.detail}</p>
+              <div className="pt-4 flex flex-wrap gap-4">
                 <button
                   type="button"
                   onClick={() =>
@@ -126,7 +100,7 @@ export const ManufacturingPage: React.FC = () => {
                       prev === 0 ? MANUFACTURING_WORKFLOW.length - 1 : prev - 1
                     )
                   }
-                  className="ui-button ui-button-secondary text-xs font-semibold uppercase tracking-[0.16em] px-4 py-2.5"
+                  className="ui-button ui-button-secondary text-xs font-bold uppercase tracking-[0.16em] px-5 py-3"
                 >
                   Previous Stage
                 </button>
@@ -135,42 +109,71 @@ export const ManufacturingPage: React.FC = () => {
                   onClick={() =>
                     setActiveStep((prev) => (prev + 1) % MANUFACTURING_WORKFLOW.length)
                   }
-                  className="ui-button ui-button-primary text-xs font-semibold uppercase tracking-[0.16em] px-5 py-2.5"
+                  className="ui-button ui-button-primary text-xs font-bold uppercase tracking-[0.16em] px-6 py-3"
                 >
                   Next Stage
                 </button>
               </div>
-              </motion.div>
             </div>
-          </div>
+          </motion.div>
+        </div>
       </section>
 
-      {/* Complete Linear Overview Grid */}
-      <section className="w-full bg-transparent border-b border-white/10">
-        <div className="edge-container py-16 lg:py-24 space-y-10">
+      {/* Timeline: the channel fills with "metal" as the page scrolls */}
+      <section className="w-full">
+        <div className="edge-container py-16 lg:py-28 space-y-12">
           <Reveal>
-            <h2 className="font-display text-3xl font-bold uppercase text-white">
+            <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase text-white lg:text-center">
               COMPLETE PROCESS <span className="text-[#F36B21]">TIMELINE</span>
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {MANUFACTURING_WORKFLOW.map((step, i) => (
-              <Reveal key={step.step} delay={i * 0.04}>
-                <div className="rule-card h-full p-6 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-lg font-bold text-[#F36B21]">
-                      {step.step}
-                    </span>
-                    <span className="h-px flex-1 ml-4 bg-white/10" />
-                  </div>
-                  <h3 className="font-display text-xl font-bold uppercase text-white">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs text-[#B7B7B7] leading-relaxed">{step.detail}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div ref={timelineRef} className="relative">
+            <div className="absolute top-0 bottom-0 left-4 lg:left-[calc(50%-4px)] w-2 rounded-full bg-white/10">
+              <motion.div
+                style={{ scaleY: scrollYProgress }}
+                className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#ffd08a] to-[#ff5d0a] shadow-[0_0_18px_4px_rgba(255,106,19,0.6)]"
+              />
+            </div>
+
+            <ol className="space-y-8">
+              {MANUFACTURING_WORKFLOW.map((step, i) => {
+                const onLeft = i % 2 === 0;
+                return (
+                  <li
+                    key={step.step}
+                    className={`relative pl-14 lg:w-1/2 ${onLeft ? 'lg:pl-0 lg:pr-14' : 'lg:ml-auto lg:pl-14'}`}
+                  >
+                    <span
+                      className={`absolute top-8 left-2 w-6 h-6 rotate-45 bg-[#ff7626] border-4 border-[#090A0C] ${
+                        onLeft ? 'lg:left-auto lg:-right-3' : 'lg:-left-3'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <Reveal direction={onLeft ? 'left' : 'right'}>
+                      <div
+                        className={`bg-[#191a1f] p-7 space-y-3 border-[#ff7626] ${
+                          onLeft
+                            ? 'border-l-8 lg:border-l-0 lg:border-r-8 rounded-l-3xl'
+                            : 'border-l-8 rounded-r-3xl'
+                        }`}
+                      >
+                        <span className="font-mono-tech text-sm font-bold text-[#F36B21]">
+                          {step.step}
+                        </span>
+                        <h3 className="font-display text-3xl font-extrabold uppercase text-white">
+                          {step.title}
+                        </h3>
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#ff8a2a]">
+                          {step.summary}
+                        </p>
+                        <p className="text-sm text-[#C2C5C9] leading-relaxed">{step.detail}</p>
+                      </div>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </div>
       </section>

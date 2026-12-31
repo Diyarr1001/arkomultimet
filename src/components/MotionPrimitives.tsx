@@ -98,35 +98,31 @@ export const ClipReveal: React.FC<{
 }> = ({ children, className = '', delay = 0 }) => {
   const prefersReduced = useReducedMotion();
 
+  // The observer sits on the unclipped wrapper: a fully clipped element never counts as in view.
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, clipPath: 'inset(100% 0 0 0)' }}
-      whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{
-        duration: prefersReduced ? 0 : 0.85,
-        delay: prefersReduced ? 0 : delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+      initial={prefersReduced ? 'visible' : 'hidden'}
+      whileInView="visible"
+      viewport={{ once: true, margin: '-60px' }}
       className={className}
     >
-      {children}
+      <motion.div
+        className="h-full w-full"
+        variants={{
+          hidden: { clipPath: 'inset(0% 100% 0% 0%)' },
+          visible: {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            transition: {
+              duration: prefersReduced ? 0 : 1.1,
+              delay: prefersReduced ? 0 : delay,
+              ease: [0.16, 1, 0.3, 1],
+            },
+          },
+        }}
+      >
+        {children}
+      </motion.div>
     </motion.div>
-  );
-};
-
-export const SectionDivider: React.FC<{ className?: string }> = ({ className = '' }) => {
-  const prefersReduced = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      style={{ originX: 0 }}
-      className={`h-px w-full bg-gradient-to-r from-[#F36B21]/60 via-white/15 to-transparent ${className}`}
-    />
   );
 };
 

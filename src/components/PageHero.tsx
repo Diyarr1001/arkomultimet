@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { Embers } from './Visuals';
 
 interface PageHeroProps {
   eyebrow: string;
@@ -52,25 +53,22 @@ export const PageHero: React.FC<PageHeroProps> = ({
       </div>
 
       {/* Content */}
+      <Embers count={16} />
+      <span className="molten-rule" aria-hidden="true" />
       <div className="relative z-10 w-full edge-container pt-32 pb-14 lg:pb-20">
         <motion.div
-          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          initial={prefersReduced ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-4xl space-y-5"
         >
-          <div className="inline-flex items-center gap-3">
-            <span className="h-[2px] w-8 bg-[#F36B21]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F36B21]">
-              {eyebrow}
-            </span>
-          </div>
+          <span className="chip uppercase tracking-[0.2em]">{eyebrow}</span>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-white">
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-8xl font-extrabold uppercase leading-[0.92] text-white">
             {renderTitle()}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#B7B7B7] max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-[#D5D5D5] max-w-2xl leading-relaxed border-l-4 border-[#ff7626] pl-5">
             {subtitle}
           </p>
         </motion.div>
