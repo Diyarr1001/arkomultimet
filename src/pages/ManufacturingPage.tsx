@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Info } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageWrapper, Reveal } from '../components/MotionPrimitives';
@@ -7,6 +8,7 @@ import { MANUFACTURING_WORKFLOW } from '../data/content';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ManufacturingPage: React.FC = () => {
+  const prefersReduced = useReducedMotion();
   useDocumentTitle(
     'Manufacturing Process | ARKO Multimet Private Limited',
     'Overview of the non-ferrous metal casting workflow from material selection and melting to solidification, finishing, and inspection.'
@@ -86,7 +88,13 @@ export const ManufacturingPage: React.FC = () => {
             </div>
 
             {/* Active Stage Detail Card */}
-            <div className="lg:col-span-7 bg-[#171419] border border-white/10 p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-8">
+            <motion.div
+              key={activeStep}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="tech-card lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-8"
+            >
               <div className="space-y-6">
                 <div className="flex items-center justify-between border-b border-white/10 pb-5">
                   <span className="font-mono-tech text-4xl sm:text-5xl font-bold text-[#F36B21]">
@@ -118,7 +126,7 @@ export const ManufacturingPage: React.FC = () => {
                       prev === 0 ? MANUFACTURING_WORKFLOW.length - 1 : prev - 1
                     )
                   }
-                  className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B7B7B7] hover:text-white border border-white/15 px-4 py-2.5 transition-colors"
+                  className="ui-button ui-button-secondary text-xs font-semibold uppercase tracking-[0.16em] px-4 py-2.5"
                 >
                   Previous Stage
                 </button>
@@ -127,14 +135,14 @@ export const ManufacturingPage: React.FC = () => {
                   onClick={() =>
                     setActiveStep((prev) => (prev + 1) % MANUFACTURING_WORKFLOW.length)
                   }
-                  className="text-xs font-semibold uppercase tracking-[0.16em] bg-[#F36B21] hover:bg-[#FF7E38] text-white px-5 py-2.5 transition-colors"
+                  className="ui-button ui-button-primary text-xs font-semibold uppercase tracking-[0.16em] px-5 py-2.5"
                 >
                   Next Stage
                 </button>
               </div>
+              </motion.div>
             </div>
           </div>
-        </div>
       </section>
 
       {/* Complete Linear Overview Grid */}
@@ -149,7 +157,7 @@ export const ManufacturingPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {MANUFACTURING_WORKFLOW.map((step, i) => (
               <Reveal key={step.step} delay={i * 0.04}>
-                <div className="h-full bg-[#0B090C] border border-white/10 p-6 space-y-3">
+                <div className="rule-card h-full p-6 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono-tech text-lg font-bold text-[#F36B21]">
                       {step.step}

@@ -39,7 +39,7 @@ export const QualityPage: React.FC = () => {
             {QUALITY_PILLARS.map((pillar, i) => (
               <StaggerItem
                 key={pillar.title}
-                className="bg-[#171419] border border-white/10 p-8 space-y-4 hover:border-[#F36B21]/60 transition-colors"
+                className="editorial-card p-8 space-y-4"
               >
                 <span className="font-mono-tech text-xs text-[#F36B21]">0{i + 1}</span>
                 <h3 className="font-display text-2xl font-bold uppercase text-white">

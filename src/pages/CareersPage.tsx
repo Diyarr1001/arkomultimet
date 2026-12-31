@@ -77,7 +77,7 @@ export const CareersPage: React.FC = () => {
             ].map((item) => (
               <StaggerItem
                 key={item.title}
-                className="bg-[#171419] border border-white/10 p-7 space-y-4"
+                className="rule-card p-7 space-y-4"
               >
                 <item.icon className="w-6 h-6 text-[#F36B21]" />
                 <h3 className="font-display text-xl font-bold uppercase text-white">

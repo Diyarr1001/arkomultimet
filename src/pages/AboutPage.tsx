@@ -61,7 +61,7 @@ export const AboutPage: React.FC = () => {
       <section className="w-full bg-transparent border-b border-white/10">
         <div className="edge-container py-16 lg:py-24">
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <StaggerItem className="bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-8 space-y-4">
+            <StaggerItem className="tech-card p-8 space-y-4">
               <div className="flex items-center justify-between">
                 <Target className="w-6 h-6 text-[#FF7626]" />
                 <span className="font-mono-tech text-xs text-[#8E939B]">01</span>
@@ -73,7 +73,7 @@ export const AboutPage: React.FC = () => {
               </p>
             </StaggerItem>
 
-            <StaggerItem className="bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-8 space-y-4">
+            <StaggerItem className="editorial-card p-8 space-y-4">
               <div className="flex items-center justify-between">
                 <Compass className="w-6 h-6 text-[#FF7626]" />
                 <span className="font-mono-tech text-xs text-[#8E939B]">02</span>
@@ -86,7 +86,7 @@ export const AboutPage: React.FC = () => {
               </p>
             </StaggerItem>
 
-            <StaggerItem className="bg-[rgba(32,35,39,0.78)] backdrop-blur-sm border border-white/10 p-8 space-y-4">
+            <StaggerItem className="rule-card p-8 space-y-4">
               <div className="flex items-center justify-between">
                 <Shield className="w-6 h-6 text-[#FF7626]" />
                 <span className="font-mono-tech text-xs text-[#8E939B]">03</span>
@@ -138,7 +138,7 @@ export const AboutPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-6 border border-white/10 overflow-hidden bg-[#141619]">
+          <div className="media-frame lg:col-span-6 bg-[#141619]">
             <img
               src="/images/quality-inspection.jpg"
               alt="Precision engineering and inspection"

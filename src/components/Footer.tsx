@@ -129,7 +129,7 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Sticky Bottom Bar */}
-      <div className="sticky bottom-0 z-40 border-t border-white/10 bg-[#070608]/95 backdrop-blur-md">
+      <div className="sticky bottom-0 z-40 border-t border-white/10 bg-[#070608]/88 backdrop-blur-xl shadow-[0_-12px_40px_rgba(0,0,0,0.16)]">
         <div className="edge-container py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#7A7D82]">
           <p>© 2026 ARKO Multimet Private Limited. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center gap-6">

@@ -96,14 +96,14 @@ export const HomePage: React.FC = () => {
             >
               <Link
                 to="/products"
-                className="group inline-flex items-center gap-3 rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
+                className="ui-button ui-button-primary group inline-flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4"
               >
                 <span>Explore Our Products</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-3 rounded-sm border border-white/30 hover:border-[#FF7626] bg-[#202327]/80 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
+                className="ui-button ui-button-secondary group inline-flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4"
               >
                 <Mail className="w-4 h-4 text-[#FF7626]" />
                 <span>Contact Our Team</span>
@@ -199,7 +199,7 @@ export const HomePage: React.FC = () => {
             {featuredProducts.map((product) => (
               <StaggerItem
                 key={product.id}
-                className="border border-white/10 bg-[rgba(18,16,19,0.78)] backdrop-blur-sm flex flex-col justify-between overflow-hidden group hover:border-[#F36B16]/60 transition-colors"
+                className="editorial-card flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative h-48 overflow-hidden bg-[#0B090C]">
@@ -294,7 +294,7 @@ export const HomePage: React.FC = () => {
             ].map((item) => (
               <StaggerItem
                 key={item.title}
-                className="border border-white/10 bg-[rgba(18,16,19,0.76)] backdrop-blur-sm p-8 lg:p-9 flex flex-col justify-between space-y-6 hover:border-[#F36B16]/60 hover:bg-[rgba(24,21,26,0.84)] transition-colors group"
+                className="tech-card p-8 lg:p-9 flex flex-col justify-between space-y-6 group"
               >
                 <div className="w-11 h-11 flex items-center justify-center border border-white/15 bg-[#171419] text-[#F36B16] group-hover:border-[#F36B16] transition-colors">
                   <item.icon className="w-5 h-5" />
@@ -349,7 +349,7 @@ export const HomePage: React.FC = () => {
             ].map((item) => (
               <Reveal
                 key={item.num}
-                className="space-y-4 bg-[rgba(18,16,19,0.74)] backdrop-blur-sm border border-white/10 p-7"
+                className="rule-card space-y-4 px-7 py-8"
               >
                 <span className="font-mono-tech text-sm font-semibold text-[#F36B16]">
                   / {item.num}

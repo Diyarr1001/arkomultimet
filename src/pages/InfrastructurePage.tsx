@@ -66,7 +66,7 @@ export const InfrastructurePage: React.FC = () => {
 
           <div className="lg:col-span-6">
             <Reveal direction="right">
-              <div className="border border-white/10 overflow-hidden bg-[rgba(18,16,19,0.76)] backdrop-blur-sm">
+              <div className="media-frame bg-[rgba(18,16,19,0.76)]">
                 <img
                   src="/images/hero-foundry.jpg"
                   alt="Illustrative molten metal casting bay"
@@ -116,7 +116,7 @@ export const InfrastructurePage: React.FC = () => {
             ].map((zone) => (
               <StaggerItem
                 key={zone.title}
-                className="bg-[#0B090C] border border-white/10 p-7 space-y-4"
+                className="tech-card p-7 space-y-4"
               >
                 <zone.icon className="w-6 h-6 text-[#F36B21]" />
                 <h3 className="font-display text-xl font-bold uppercase text-white">

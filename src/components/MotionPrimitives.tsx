@@ -91,6 +91,30 @@ export const StaggerItem: React.FC<{
   );
 };
 
+export const ClipReveal: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}> = ({ children, className = '', delay = 0 }) => {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, clipPath: 'inset(100% 0 0 0)' }}
+      whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{
+        duration: prefersReduced ? 0 : 0.85,
+        delay: prefersReduced ? 0 : delay,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
 export const SectionDivider: React.FC<{ className?: string }> = ({ className = '' }) => {
   const prefersReduced = useReducedMotion();
 

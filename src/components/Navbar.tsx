@@ -34,8 +34,8 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'bg-[#0B090C]/95 backdrop-blur-md border-b border-white/10 py-3'
-          : 'bg-gradient-to-b from-[#0B090C]/90 via-[#0B090C]/50 to-transparent py-4'
+          ? 'bg-[#0B090C]/92 backdrop-blur-xl border-b border-white/10 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.18)]'
+          : 'bg-gradient-to-b from-[#0B090C]/95 via-[#0B090C]/55 to-transparent py-5'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -82,7 +82,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/contact"
-            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs font-semibold uppercase tracking-[0.12em] px-4 lg:px-5 py-2.5 transition-all duration-200"
+            className="ui-button ui-button-primary hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] px-4 lg:px-5 py-2.5"
           >
             <Mail className="w-3.5 h-3.5" />
             <span>Contact Us</span>

@@ -34,7 +34,7 @@ export const IndustriesPage: React.FC = () => {
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div
-                  className={`lg:col-span-5 relative min-h-[300px] lg:min-h-[420px] overflow-hidden ${
+                  className={`media-frame lg:col-span-5 relative min-h-[300px] lg:min-h-[420px] overflow-hidden ${
                     isEven ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >

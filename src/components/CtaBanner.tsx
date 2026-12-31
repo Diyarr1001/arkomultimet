@@ -49,14 +49,14 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
                 to={primaryTo}
-                className="group inline-flex items-center gap-2.5 rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
+                className="ui-button ui-button-primary group inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4"
               >
                 <Mail className="w-4 h-4" />
                 <span>{primaryLabel}</span>
               </Link>
               <Link
                 to={secondaryTo}
-                className="group inline-flex items-center gap-2.5 rounded-sm border border-white/25 hover:border-[#FF7626] bg-[#202327]/80 text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-all"
+                className="ui-button ui-button-secondary group inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] px-7 py-4"
               >
                 <span>{secondaryLabel}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

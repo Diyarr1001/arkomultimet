@@ -37,11 +37,11 @@ export const PageHero: React.FC<PageHeroProps> = ({
   return (
     <section className="relative w-full min-h-[54vh] lg:min-h-[60vh] flex items-end overflow-hidden border-b border-white/10 bg-transparent">
       {/* Full-bleed background image */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 overflow-hidden">
         <img
           src={image}
           alt={imageAlt}
-          className={`w-full h-full object-cover object-center opacity-75 ${
+          className={`w-full h-full object-cover object-center opacity-75 scale-[1.03] ${
             prefersReduced ? '' : 'animate-ken-burns'
           }`}
         />

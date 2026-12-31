@@ -52,7 +52,7 @@ export const ProductsPage: React.FC = () => {
             {products.map((product) => (
               <StaggerItem
                 key={product.id}
-                className="border border-white/10 bg-[rgba(18,16,19,0.78)] backdrop-blur-sm flex flex-col justify-between overflow-hidden group hover:border-[#F36B16]/60 transition-colors"
+                className="editorial-card flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative h-52 overflow-hidden bg-[#0B090C]">
@@ -80,14 +80,14 @@ export const ProductsPage: React.FC = () => {
                 <div className="px-6 pb-6 pt-2 flex items-center gap-3">
                   <Link
                     to={`/products/${product.slug}`}
-                    className="group/btn flex-1 inline-flex items-center justify-center gap-1.5 rounded-sm border border-white/25 hover:border-[#FF7626] bg-[#202327]/70 text-white text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5 transition-all"
+                    className="ui-button ui-button-secondary group/btn flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5"
                   >
                     <span>View Details</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </Link>
                   <Link
                     to={`/contact?product=${encodeURIComponent(product.name)}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#FF7626] hover:bg-[#FF8E47] text-white text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5 transition-all"
+                    className="ui-button ui-button-primary flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] px-3 py-2.5"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>Enquire Now</span>
