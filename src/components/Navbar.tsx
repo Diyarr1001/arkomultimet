@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Menu, X, ArrowUpRight, Mail } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Mail, Sun, Moon } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArkoLogo } from './ArkoLogo';
 import { ScrollProgress } from './Visuals';
 import { NAV_ITEMS } from '../data/company';
+import { useTheme } from '../hooks/useTheme';
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => {
@@ -79,8 +81,18 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Right CTA & Mobile Trigger */}
+        {/* Right CTA, Theme Toggle & Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex items-center justify-center p-2.5 rounded-sm border border-white/15 bg-[#171419]/80 hover:border-[#FF7626] text-white transition-colors"
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-[#FF7626]" /> : <Moon className="w-4 h-4 text-[#FF7626]" />}
+          </button>
+
           <Link
             to="/contact"
             className="ui-button ui-button-primary hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] px-4 lg:px-5 py-2.5"

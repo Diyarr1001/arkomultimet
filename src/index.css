@@ -535,3 +535,58 @@
     scroll-behavior: auto;
   }
 }
+
+/* Light theme overrides (preserving hero/banner photo contrast & #FF7626 orange accent) */
+html.light,
+html.light body,
+html.light main {
+  background-color: #F5F6F8;
+  color: #111318;
+}
+
+html.light main > div.fixed {
+  opacity: 0.08;
+}
+
+html.light header {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-color: rgba(17, 19, 24, 0.1);
+}
+
+html.light header nav a {
+  color: #374151;
+}
+
+html.light header nav a:hover {
+  color: #111318;
+}
+
+html.light footer {
+  background-color: #FFFFFF;
+  color: #4A5058;
+  border-color: rgba(17, 19, 24, 0.1);
+}
+
+html.light footer h3 {
+  color: #111318;
+}
+
+html.light footer .sticky {
+  background-color: rgba(245, 246, 248, 0.96);
+  color: #4A5058;
+  border-color: rgba(17, 19, 24, 0.1);
+}
+
+html.light section:not(.min-h-screen):not(.min-h-\[54vh\]):not(.min-h-\[460px\]) h2,
+html.light section:not(.min-h-screen):not(.min-h-\[54vh\]):not(.min-h-\[460px\]) h3 {
+  color: #111318;
+}
+
+html.light section:not(.min-h-screen):not(.min-h-\[54vh\]):not(.min-h-\[460px\]) p {
+  color: #4A5058;
+}
+
+html.light section:not(.min-h-screen):not(.min-h-\[54vh\]) .backdrop-blur-sm {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(17, 19, 24, 0.12);
+}

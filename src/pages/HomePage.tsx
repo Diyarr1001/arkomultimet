@@ -51,24 +51,6 @@ const CAPABILITIES = [
   },
 ];
 
-const COMMITMENTS = [
-  {
-    num: '01',
-    title: 'Dedicated Non-Ferrous Focus',
-    desc: 'Focused exclusively on non-ferrous metal casting and industrial grades without diluting attention across unrelated lines.',
-  },
-  {
-    num: '02',
-    title: 'Engineering-First Communication',
-    desc: 'Direct, transparent technical dialogue on alloy selection, casting feasibility, and drawing requirements.',
-  },
-  {
-    num: '03',
-    title: 'Long-Term Industrial Integrity',
-    desc: 'Built on accountable corporate governance, disciplined shop-floor execution, and reliable delivery commitments.',
-  },
-];
-
 export const HomePage: React.FC = () => {
   useDocumentTitle(
     'ARKO Multimet Private Limited | Non-Ferrous Metal Casting & Engineering',
@@ -271,39 +253,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE ARKO */}
-      <section className="section-paper w-full">
-        <div className="edge-container py-16 lg:py-28 space-y-12">
-          <Reveal className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#a83f00]">
-              The ARKO Commitment
-            </p>
-            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase">
-              WHY CHOOSE <span className="text-[#c94d00]">ARKO MULTIMET</span>
-            </h2>
-          </Reveal>
-
-          <div>
-            {COMMITMENTS.map((item, i) => (
-              <Reveal key={item.num} delay={i * 0.1} direction="left">
-                <div className="commit-row grid grid-cols-1 md:grid-cols-12 items-center gap-4 py-8 md:px-6">
-                  <span className="md:col-span-2 font-display text-7xl lg:text-8xl font-extrabold leading-none text-[#e05a05]">
-                    {item.num}
-                  </span>
-                  <h3 className="md:col-span-5 font-display text-3xl lg:text-4xl font-bold uppercase">
-                    {item.title}
-                  </h3>
-                  <p className="md:col-span-5 text-sm sm:text-base leading-relaxed opacity-80">
-                    {item.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. CONTACT CTA */}
+      {/* 5. CONTACT CTA */}
       <CtaBanner />
     </PageWrapper>
   );
